@@ -14,7 +14,6 @@ export const es: Dictionary = {
     certificates: "Certificados",
     contact: "Contacto",
     menu: "Menú",
-    close: "Cerrar",
     switchTo: "Read in English",
   },
   load: {

@@ -12,7 +12,6 @@ export const en = {
     certificates: "Certificates",
     contact: "Contact",
     menu: "Menu",
-    close: "Close",
     switchTo: "Leer en español",
   },
   load: {
