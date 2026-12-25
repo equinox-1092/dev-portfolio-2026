@@ -13,7 +13,7 @@ if (hero && intro && canvas && ctx) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     hero.toggleAttribute("data-revealed", true);
   } else {
-    const ground = getComputedStyle(document.documentElement).getPropertyValue("--color-bg").trim() || "#0b1420";
+    const ground = getComputedStyle(document.documentElement).getPropertyValue("--color-bg").trim() || "#0c0c0a";
     const STEMS = ["I", "Í", "T"]; // letters whose middle is a solid vertical stem
 
     let width = 0;
@@ -33,6 +33,8 @@ if (hero && intro && canvas && ctx) {
       ctx!.letterSpacing = `${-0.04 * size}px`;
     };
 
+    const RISE = 0.72; // height of Chivo's capitals, in em
+
     function layout() {
       width = intro!.clientWidth;
       height = intro!.clientHeight;
@@ -46,14 +48,16 @@ if (hero && intro && canvas && ctx) {
       // Each line set to fill the width, like a poster block; the block shrinks only if it outgrows the height.
       setFont(100);
       let sizes = texts.map((text) => (width * 0.92 * 100) / ctx!.measureText(text).width);
-      // Chivo's capitals are ~0.72em tall, with ~0.12em between lines.
-      const blockOf = (s: number[]) => s.reduce((sum, v) => sum + v * 0.72, 0) + (s.length - 1) * s[0] * 0.12;
+      const rises = texts.map((text) => ctx!.measureText(text).actualBoundingBoxAscent / 100);
+      // From one baseline to the next: a gap between capitals, or more where an accent needs the room.
+      const step = (s: number[], i: number) => (i ? Math.max(s[i] * RISE + s[0] * 0.12, s[i] * rises[i] + s[0] * 0.05) : s[i] * RISE);
+      const blockOf = (s: number[]) => s.reduce((sum, _, i) => sum + step(s, i), 0);
       const fit = Math.min(1, (height * 0.66) / blockOf(sizes));
       sizes = sizes.map((s) => s * fit);
 
       let baseline = (height - blockOf(sizes)) / 2;
       lines = texts.map((text, i) => {
-        baseline += sizes[i] * 0.72 + (i ? sizes[0] * 0.12 : 0);
+        baseline += step(sizes, i);
         setFont(sizes[i]);
         return { text, size: sizes[i], x: (width - ctx!.measureText(text).width) / 2, baseline };
       });

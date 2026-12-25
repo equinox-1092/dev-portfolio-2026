@@ -1,4 +1,5 @@
 ---
+import LoadIcon from "./LoadIcon.astro";
 import { getDictionary, type Locale } from "../i18n";
 import { site } from "../data/site";
 
@@ -46,7 +47,7 @@ const words = t.about.statement.split(" ");
 
       <div class="mt-12 flex flex-wrap gap-3" data-settle>
         <a href="#contact" class="btn">{t.about.cta}</a>
-        <a href={site.cv} download class="btn btn-ghost">{t.hero.cv}</a>
+        <a href={site.cv} download class="btn btn-ghost" data-loads><span class="btn-label">{t.hero.cv}</span><LoadIcon /></a>
       </div>
     </div>
   </div>

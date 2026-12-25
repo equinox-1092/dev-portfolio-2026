@@ -101,13 +101,11 @@ const total = screens.length + 1;
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    .screens .nav .btn.btn-ghost:hover:not(:disabled) {
-      background: var(--color-accent);
-      color: var(--color-accent-ink);
+    .nav [data-prev]:hover:not(:disabled) svg {
+      transform: translateX(-3px);
     }
-    .screens .nav .btn.btn-ghost:hover:disabled {
-      background: var(--color-ink);
-      color: var(--color-bg);
+    .nav [data-next]:hover:not(:disabled) svg {
+      transform: translateX(3px);
     }
     .track.is-on .slide:not([data-current]):hover {
       opacity: 0.7;

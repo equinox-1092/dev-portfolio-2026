@@ -15,6 +15,11 @@ export const en = {
     close: "Close",
     switchTo: "Leer en español",
   },
+  load: {
+    loading: "Loading",
+    done: "Done",
+    failed: "It could not be loaded. Check your connection and try again.",
+  },
   intro: {
     lines: ["Portfolio", "Matías"],
     // Phones: the long word split so every line fills the width.

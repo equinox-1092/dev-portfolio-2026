@@ -34,7 +34,7 @@ const cycles = [...new Set(curriculum.map((c) => c.cycle))].sort((a, b) => a - b
                 <li>
                   <button
                     type="button"
-                    class="course"
+                    class="course press"
                     aria-pressed="false"
                     data-course={course.id}
                     data-cycle={course.cycle}
@@ -72,15 +72,16 @@ const cycles = [...new Set(curriculum.map((c) => c.cycle))].sort((a, b) => a - b
     font-size: var(--text-small);
     line-height: 1.25;
     overflow-wrap: anywhere;
+    border-radius: var(--radius-control);
     background: var(--color-surface);
     color: var(--color-ink);
     transition:
       background-color 180ms ease,
       color 180ms ease,
-      transform 140ms var(--ease-out);
+      transform 320ms var(--ease-spring);
   }
   .course:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
   .course[data-state="required"] {
     background: var(--color-accent);
@@ -92,7 +93,7 @@ const cycles = [...new Set(curriculum.map((c) => c.cycle))].sort((a, b) => a - b
   }
   @media (hover: hover) and (pointer: fine) {
     .course:not([aria-pressed="true"]):not([data-state="required"]):hover {
-      background: #2c2028;
+      background: var(--color-moss);
     }
   }
   @media (prefers-reduced-motion: reduce) {

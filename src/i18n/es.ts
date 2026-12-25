@@ -17,6 +17,11 @@ export const es: Dictionary = {
     close: "Cerrar",
     switchTo: "Read in English",
   },
+  load: {
+    loading: "Cargando",
+    done: "Listo",
+    failed: "No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.",
+  },
   intro: {
     lines: ["Portafolio", "Matías"],
     // Teléfonos: la palabra larga partida para que cada línea llene el ancho.

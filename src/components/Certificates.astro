@@ -87,7 +87,7 @@ const first = certificates[0];
     --on: var(--color-bg);
   }
   .poster:nth-child(4n) {
-    --field: #35536f;
+    --field: var(--color-moss);
     --tilt: 3deg;
   }
   /* Short screens cannot hold a whole poster, so there they simply follow one another. */
@@ -137,8 +137,13 @@ const first = certificates[0];
     text-wrap: balance;
   }
   .poster-btn {
-    background: var(--on);
-    color: var(--field);
+    --fill: var(--on);
+    --on-fill: var(--field);
+    --hover: var(--color-accent);
+    --on-hover: var(--color-accent-ink);
+  }
+  .poster:nth-child(4n + 2) .poster-btn {
+    --hover: var(--color-ink); /* its poster is already the accent */
   }
 
   .paper {
@@ -175,17 +180,12 @@ const first = certificates[0];
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .poster-btn:hover:not(:disabled) {
-      background: var(--color-bg);
-      color: var(--color-ink);
-    }
-    .poster:nth-child(4n + 2) .poster-btn:hover,
-    .poster:nth-child(4n + 3) .poster-btn:hover {
-      background: var(--color-surface);
-    }
     .paper:hover img {
       transform: scale(1.02);
     }
+  }
+  .paper:active img {
+    transform: scale(0.985);
   }
 
   /* The paper is thrown onto the poster once, as the poster arrives. It runs on time and not on
@@ -224,7 +224,7 @@ const first = certificates[0];
     }
   }
   .cert-dialog::backdrop {
-    background: rgb(11 20 32 / 0.94);
+    background: rgb(12 12 10 / 0.94);
   }
   .cert-zoom {
     margin-top: 0.75rem;
