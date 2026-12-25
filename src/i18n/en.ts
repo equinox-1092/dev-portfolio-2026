@@ -59,13 +59,33 @@ export const en = {
   },
   work: {
     heading: "Work",
-    note: "One project in depth, with a piece of it you can try right here.",
+    note: "Two projects in depth: one is live, and the other you can try right here.",
     year: "Year",
     role: "Role",
     builtWith: "Built with",
     repo: "View the code on GitHub",
+    site: "Visit the site",
+    appRepo: "App code",
+    siteRepo: "Site code",
     cycle: "Term",
     projects: {
+      dailywise: {
+        tagline: "Tells you how much you can spend today.",
+        summary:
+          "A personal finance app for Peru, Android first. It turns your balance, fixed payments and savings target into one number a day, works offline and keeps the data on the phone. I also built its landing page in Astro, in Spanish and English, with a journey that moves as you scroll.",
+        role: "Design and development",
+        siteAlt: "DailyWise landing page: its headline next to a phone running the app and stacks of coins.",
+        carousel: "DailyWise images",
+        prev: "Previous image",
+        next: "Next image",
+        siteLabel: "Landing page",
+        screensNote: "App with sample data",
+        screens: {
+          today: { label: "Available today", alt: "DailyWise home screen, in Spanish, with the amount available today and the active streak." },
+          streaks: { label: "Streaks", alt: "DailyWise streaks screen, in Spanish, with 12 days in a row and the month's calendar." },
+          afford: { label: "Can I afford it?", alt: "DailyWise purchase check, in Spanish, with the result of testing a purchase." },
+        },
+      },
       edugraph: {
         tagline: "Plan a university degree course by course.",
         summary:

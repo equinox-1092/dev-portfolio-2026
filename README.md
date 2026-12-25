@@ -53,6 +53,7 @@ pnpm preview
 ├── public/
 │   ├── hero/            # Hero footage frames (WebP)
 │   ├── certificate/     # Certificate images (WebP)
+│   ├── projects/        # Project screenshots, one folder per project (WebP)
 │   └── cv/              # Downloadable CV (PDF)
 ├── src/
 │   ├── components/      # Sections: Hero, About, Stack, Projects, Certificates, Contact, Footer
@@ -60,7 +61,7 @@ pnpm preview
 │   ├── i18n/            # English and Spanish copy
 │   ├── layouts/         # Base HTML layout
 │   ├── pages/           # Routes: / and /es
-│   ├── scripts/         # Client scripts: intro, hero, header, reveal, certificates, curriculum, contact
+│   ├── scripts/         # Client scripts: intro, hero, header, reveal, certificates, carousel, curriculum, contact
 │   └── styles/          # Global CSS and design tokens
 ├── astro.config.mjs
 └── package.json

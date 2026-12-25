@@ -61,13 +61,33 @@ export const es: Dictionary = {
   },
   work: {
     heading: "Proyectos",
-    note: "Un proyecto en detalle, con una parte que puedes probar aquí mismo.",
+    note: "Dos proyectos en detalle: uno ya está en línea y otro lo puedes probar aquí mismo.",
     year: "Año",
     role: "Rol",
     builtWith: "Hecho con",
     repo: "Ver el código en GitHub",
+    site: "Visitar la página",
+    appRepo: "Código de la app",
+    siteRepo: "Código de la página",
     cycle: "Ciclo",
     projects: {
+      dailywise: {
+        tagline: "Te dice cuánto puedes gastar hoy.",
+        summary:
+          "App de finanzas personales para Perú, primero en Android. Convierte tu saldo, tus pagos fijos y tu meta de ahorro en un solo monto por día, funciona sin internet y guarda los datos en el teléfono. También hice su página de presentación en Astro, en español e inglés, con un recorrido que avanza con el scroll.",
+        role: "Diseño y desarrollo",
+        siteAlt: "Página de DailyWise: el titular Domina tus gastos cada día junto a un teléfono con la app y pilas de monedas.",
+        carousel: "Imágenes de DailyWise",
+        prev: "Imagen anterior",
+        next: "Imagen siguiente",
+        siteLabel: "Página web",
+        screensNote: "App con datos de ejemplo",
+        screens: {
+          today: { label: "Disponible hoy", alt: "Pantalla de inicio de DailyWise con el monto disponible para hoy y la racha activa." },
+          streaks: { label: "Rachas", alt: "Pantalla Rachas de DailyWise con 12 días seguidos y el calendario del mes." },
+          afford: { label: "¿Me alcanza?", alt: "Pantalla ¿Me alcanza? de DailyWise con el resultado de probar una compra." },
+        },
+      },
       edugraph: {
         tagline: "Planifica una carrera universitaria curso por curso.",
         summary:
