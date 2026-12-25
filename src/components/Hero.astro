@@ -25,7 +25,7 @@ const { wide, tall, frameCount } = site.hero;
   data-frames={frameCount}
   data-intro-screens="1.4"
 >
-  <div class="sticky top-0 h-svh overflow-hidden">
+  <div class="hero-screen sticky top-0 overflow-hidden">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset={`${tall}001.webp`} />
       <img src={`${wide}001.webp`} alt="" fetchpriority="high" class="hero-still absolute inset-0 h-full w-full object-cover" />
@@ -33,7 +33,7 @@ const { wide, tall, frameCount } = site.hero;
     <canvas class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
     <div class="scrim absolute inset-0" aria-hidden="true"></div>
 
-    <div class="hero-ui relative flex h-full flex-col px-gutter pt-28 sm:pt-32">
+    <div class="hero-ui relative flex h-svh flex-col px-gutter pt-28 sm:pt-32">
       <!-- Intro and chapters share one place: the intro steps aside, then each chapter takes its turn. -->
       <div class="hero-stack">
         <div class="hero-copy">
@@ -93,7 +93,10 @@ const { wide, tall, frameCount } = site.hero;
 
 <style>
   .hero {
-    height: 440svh;
+    height: 440lvh;
+  }
+  .hero-screen {
+    height: 100lvh;
   }
 
   /* Neutral scrim so the type reads over the footage. */
@@ -119,7 +122,7 @@ const { wide, tall, frameCount } = site.hero;
   .intro-foot {
     position: absolute;
     inset-inline: 0;
-    bottom: max(2rem, env(safe-area-inset-bottom));
+    bottom: calc(100lvh - 100svh + max(2rem, env(safe-area-inset-bottom)));
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -174,6 +177,7 @@ const { wide, tall, frameCount } = site.hero;
       translate 700ms var(--ease-out);
   }
   .hero-word {
+    translate: 0 var(--bar);
     transition-delay: 100ms;
   }
   :global(.js) .hero:not([data-revealed]) .hero-ui {
@@ -261,6 +265,8 @@ const { wide, tall, frameCount } = site.hero;
       bottom: calc(100cqi / 3.86 + 1.5rem);
       left: var(--spacing-gutter);
       width: auto;
+      translate: 0 var(--bar);
+      transition: translate 700ms 100ms var(--ease-out); /* in step with the name below */
     }
   }
   :global(html:not(.js)) .steps {
@@ -286,7 +292,8 @@ const { wide, tall, frameCount } = site.hero;
 
   /* Reduced motion: no intro flight, no scrubbing, no scroll story. The hero is one still screen. */
   @media (prefers-reduced-motion: reduce) {
-    .hero {
+    .hero,
+    .hero-screen {
       height: 100svh;
     }
     .intro,

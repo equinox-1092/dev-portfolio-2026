@@ -6,7 +6,8 @@ if (list) {
   const dialog = document.querySelector<HTMLDialogElement>("[data-cert-dialog]")!;
   const dialogImg = dialog.querySelector<HTMLImageElement>("[data-cert-dialog-img]")!;
 
-  // The paper lands as soon as a good part of the poster is on screen.
+  // The paper lands once the poster fills most of the screen: it sits low in it, and any earlier it
+  // would land out of sight.
   const arrive = new IntersectionObserver(
     (entries) => {
       for (const { isIntersecting, target } of entries) {
@@ -15,7 +16,7 @@ if (list) {
         arrive.unobserve(target);
       }
     },
-    { threshold: 0.35 },
+    { rootMargin: "0px 0px -62% 0px" },
   );
   posters.forEach((poster) => arrive.observe(poster));
 
