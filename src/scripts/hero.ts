@@ -1,3 +1,5 @@
+import { follow, lenis } from "./smooth";
+
 // Scroll-scrubbed footage: the hero section is tall, its inner screen is pinned,
 // and the scroll position inside it picks the frame drawn on the canvas.
 const hero = document.querySelector<HTMLElement>("[data-hero]");
@@ -7,18 +9,20 @@ const ctx = canvas?.getContext("2d");
 if (hero && canvas && ctx) {
   const word = hero.querySelector<HTMLElement>("[data-hero-word]");
   const chapters = Array.from(hero.querySelectorAll<HTMLElement>("[data-chapter]"));
+  const steps = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-step]"));
   const copy = hero.querySelector<HTMLElement>(".hero-copy");
   const total = Number(hero.dataset.frames);
-  const prefix = hero.dataset.prefix!;
+  const TALL = matchMedia("(max-aspect-ratio: 1/1)");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const frames: (HTMLImageElement | undefined)[] = new Array(total);
+  let frames: (HTMLImageElement | undefined)[] = [];
 
-  let target = 0;
-  let current = 0;
+  // Reduced motion: no scrubbing, the last frame stays as a still.
+  let target = reduceMotion ? total - 1 : 0;
+  let current = target;
   let drawn = -1;
   let raf = 0;
 
-  const url = (i: number) => `${prefix}${String(i + 1).padStart(3, "0")}.webp`;
+  const url = (i: number) => `${TALL.matches ? hero.dataset.tall : hero.dataset.wide}${String(i + 1).padStart(3, "0")}.webp`;
 
   function nearestLoaded(i: number) {
     for (let d = 0; d < total; d++) {
@@ -40,10 +44,12 @@ if (hero && canvas && ctx) {
   }
 
   function load(i: number) {
+    const batch = frames; // a rotation swaps the take; late frames of the old one are ignored
     const img = new Image();
     img.decoding = "async";
     img.onload = () => {
-      frames[i] = img;
+      batch[i] = img;
+      if (batch !== frames) return;
       // Repaint if this frame is closer to the scroll position than what's on screen.
       if (Math.abs(i - target) < Math.abs(drawn - target)) draw(Math.round(current), true);
     };
@@ -51,11 +57,16 @@ if (hero && canvas && ctx) {
   }
 
   // Every 8th frame first so scrubbing works early; the gaps fill in after.
-  // Reduced motion: no scrubbing, the first frame stays as a still.
   const order = Array.from({ length: total }, (_, i) => i).sort(
     (a, b) => Number(a % 8 !== 0) - Number(b % 8 !== 0) || a - b,
   );
-  (reduceMotion ? [0] : order).forEach(load);
+  function loadAll() {
+    frames = new Array(total);
+    drawn = -1;
+    (reduceMotion ? [total - 1] : order).forEach(load);
+  }
+  loadAll();
+  TALL.addEventListener("change", loadAll);
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -66,15 +77,18 @@ if (hero && canvas && ctx) {
   }
 
   function tick() {
-    current += (target - current) * 0.18;
+    current += (target - current) * follow(0.18);
     if (Math.abs(target - current) < 0.05) current = target;
     draw(Math.round(current));
     raf = current === target ? 0 : requestAnimationFrame(tick);
   }
 
   // Each chapter owns a window of the scroll: it rises in, holds, then lifts away.
+  const span = 0.8 / chapters.length;
+  const introPx = () => Number(hero.dataset.introScreens ?? 0) * window.innerHeight;
+  const scrubPx = () => hero.offsetHeight - window.innerHeight - introPx();
+
   function setChapters(progress: number) {
-    const span = 0.8 / chapters.length;
     chapters.forEach((el, i) => {
       const local = (progress - 0.12 - i * span) / span; // 0..1 inside its window
       const visible = local > 0 && local < 1;
@@ -82,17 +96,30 @@ if (hero && canvas && ctx) {
       el.style.opacity = String(fade);
       el.style.transform = `translateY(${(0.5 - Math.min(1, Math.max(0, local))) * 48}px)`;
       el.style.visibility = fade > 0 ? "visible" : "hidden";
+
+      const step = steps[i];
+      if (!step) return;
+      step.querySelector<HTMLElement>("[data-step-fill]")!.style.transform = `scaleX(${Math.min(1, Math.max(0, local))})`;
+      if (visible) step.setAttribute("aria-current", "step");
+      else step.removeAttribute("aria-current");
     });
   }
+
+  // Land in the middle of a step, where its line is fully shown.
+  steps.forEach((step, i) =>
+    step.addEventListener("click", () => {
+      const top = hero.offsetTop + introPx() + (0.12 + (i + 0.5) * span) * scrubPx();
+      if (lenis) lenis.scrollTo(top);
+      else window.scrollTo({ top });
+    }),
+  );
 
   function onScroll() {
     const rect = hero!.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     if (reduceMotion) return;
     // The intro (scripts/intro.ts) owns the first stretch of scroll; the footage starts after it.
-    const introPx = Number(hero!.dataset.introScreens ?? 0) * window.innerHeight;
-    const range = rect.height - window.innerHeight - introPx;
-    const progress = Math.min(1, Math.max(0, (-rect.top - introPx) / range));
+    const progress = Math.min(1, Math.max(0, (-rect.top - introPx()) / scrubPx()));
 
     // Signature move: the name settles a few percent as the scene plays.
     if (word) word.style.transform = `scale(${1 - progress * 0.07})`;
@@ -131,4 +158,3 @@ if (hero && canvas && ctx) {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-export {};

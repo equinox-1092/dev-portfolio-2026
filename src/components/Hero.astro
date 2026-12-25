@@ -8,7 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-const { framePrefix, frameCount, width, height } = site.hero;
+const { wide, tall, frameCount } = site.hero;
 ---
 
 <!--
@@ -19,19 +19,16 @@ const { framePrefix, frameCount, width, height } = site.hero;
   id="top"
   class="hero relative"
   data-hero
-  data-prefix={framePrefix}
+  data-wide={wide}
+  data-tall={tall}
   data-frames={frameCount}
   data-intro-screens="1.4"
 >
   <div class="sticky top-0 h-svh overflow-hidden">
-    <img
-      src={`${framePrefix}001.webp`}
-      width={width}
-      height={height}
-      alt=""
-      fetchpriority="high"
-      class="absolute inset-0 h-full w-full object-cover"
-    />
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset={`${tall}001.webp`} />
+      <img src={`${wide}001.webp`} alt="" fetchpriority="high" class="hero-still absolute inset-0 h-full w-full object-cover" />
+    </picture>
     <canvas class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
     <div class="scrim absolute inset-0" aria-hidden="true"></div>
 
@@ -51,8 +48,23 @@ const { framePrefix, frameCount, width, height } = site.hero;
         </ol>
       </div>
 
+      <!-- Jump between the three steps; each bar fills while its step plays. -->
+      <nav class="steps" aria-label={t.hero.chaptersLabel} data-steps>
+        {
+          t.hero.steps.map((step) => (
+            <button type="button" class="step" data-step>
+              {step}
+              <span class="step-bar" aria-hidden="true"><span data-step-fill /></span>
+            </button>
+          ))
+        }
+      </nav>
+
       <p class="hero-word display" data-hero-word aria-hidden="true"><span>Matías</span></p>
     </div>
+
+    <!-- Lifts the dark footage inside the letters so the title reads; fades as the camera flies in. -->
+    <div class="intro-light absolute inset-0" data-intro-light aria-hidden="true"></div>
 
     <!-- The title as a window onto the footage. Purely visual: the h1 below carries the name. -->
     <div class="intro absolute inset-0" data-intro aria-hidden="true">
@@ -80,15 +92,20 @@ const { framePrefix, frameCount, width, height } = site.hero;
 
   /* Neutral scrim so the type reads over the footage. */
   .scrim {
-    background: linear-gradient(to top, rgb(14 10 13 / 0.9), rgb(14 10 13 / 0.15) 55%, rgb(14 10 13 / 0.7)); /* taste-skill-ignore */
+    background: linear-gradient(to top, rgb(11 20 32 / 0.9), rgb(11 20 32 / 0) 50%, rgb(11 20 32 / 0.45)); /* taste-skill-ignore */
   }
 
   /* Intro: only exists with JS and motion; without either, the hero shows as is. */
-  .intro {
+  .intro,
+  .intro-light {
     display: none;
   }
-  :global(.js) .intro {
+  :global(.js) :is(.intro, .intro-light) {
     display: block;
+  }
+  .intro-light {
+    background: #6d8ca6;
+    mix-blend-mode: screen;
   }
   /* Its own layer: the last stretch of the zoom is a compositor scale (see scripts/intro.ts). */
   .intro canvas {
@@ -186,6 +203,59 @@ const { framePrefix, frameCount, width, height } = site.hero;
     visibility: hidden;
   }
 
+  .steps {
+    position: absolute;
+    top: 7.5rem;
+    right: var(--spacing-gutter);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: min(26rem, 40%);
+  }
+  .step {
+    padding-block: 0.75rem;
+    font-size: var(--text-small);
+    font-weight: 700;
+    text-align: left;
+    color: var(--color-muted);
+    transition: color 200ms ease;
+  }
+  .step[aria-current="step"] {
+    color: var(--color-ink);
+  }
+  .step-bar {
+    display: block;
+    height: 0.375rem;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .step-bar span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .step:hover {
+      color: var(--color-ink);
+    }
+  }
+  /* Phones and upright tablets: within thumb reach, just above the name. */
+  @media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
+    .steps {
+      top: auto;
+      right: var(--spacing-gutter);
+      bottom: calc(100cqi / 3.86 + 1.5rem);
+      left: var(--spacing-gutter);
+      width: auto;
+    }
+  }
+  :global(html:not(.js)) .steps {
+    display: none;
+  }
+
   /* The name spans the frame exactly, gutter to gutter: sized from the container, not the viewport,
      so a desktop scrollbar can never push it off screen. "MATÍAS" in Chivo Black is ~3.85em wide. */
   .hero-ui {
@@ -209,6 +279,8 @@ const { framePrefix, frameCount, width, height } = site.hero;
       height: 100svh;
     }
     .intro,
+    .intro-light,
+    .steps,
     .chapters {
       display: none !important;
     }

@@ -1,5 +1,6 @@
 ---
 import { getDictionary, type Locale } from "../i18n";
+import PhoneStage from "./PhoneStage.astro";
 
 interface Props {
   locale: Locale;
@@ -7,79 +8,138 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
+const FRAMES = 72;
 ---
 
-<section id="stack" class="bg-surface px-gutter py-section">
-  <div class="mb-12 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 sm:mb-16" data-settle>
-    <h2 class="display text-head">{t.stack.heading}</h2>
-    <p class="max-w-[40ch] text-body text-muted">{t.stack.note}</p>
-  </div>
+<!--
+  A phone comes apart as you scroll. Its five layers are the five parts of the stack, in order,
+  and the picture stops at each one next to its name (scripts/scrub.ts).
+-->
+<section
+  id="stack"
+  class="stack"
+  data-scrub
+  data-frames={FRAMES}
+  data-wide="/phone/open-w-"
+  data-tall="/phone/open-t-"
+>
+  <PhoneStage take="open" frames={FRAMES} />
 
-  <ul data-reveal>
-    {
-      t.stack.groups.map((group) => (
-        <li class="stack-line" data-settle>
-          <span class="display stack-name">{group.name}</span>
-          <span class="stack-tools">{group.tools}</span>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="stack-copy px-gutter">
+    <div>
+      <h2 class="display text-head">{t.stack.heading}</h2>
+      <p class="stack-note">{t.stack.note}</p>
+    </div>
+
+    <ul class="layers">
+      {
+        t.stack.groups.map((group) => (
+          <li class="layer" data-layer>
+            <span class="display layer-name">{group.name}</span>
+            <span class="layer-tools">{group.tools}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>
 
 <style>
-  .stack-line {
+  .stack {
+    display: grid;
+    height: 480svh;
+  }
+  .stack > :global(*) {
+    grid-area: 1 / 1;
+  }
+  .stack-copy {
+    position: sticky;
+    top: 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100svh;
+    padding-top: 5.5rem;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .stack-note {
+    max-width: 34ch;
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+  }
+  .layers {
+    display: grid;
+    gap: clamp(0.375rem, 1.2svh, 0.75rem);
+  }
+  .layer {
+    display: flex;
     align-items: baseline;
     justify-content: space-between;
-    column-gap: 2rem;
+    gap: 1rem;
   }
-  .stack-name {
-    font-size: var(--text-poster);
-    line-height: 0.95;
-    transform-origin: 0 100%;
-    transition:
-      color 200ms ease,
-      opacity 200ms ease,
-      scale 250ms var(--ease-out);
+  .layer-name {
+    font-size: 1.375rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    transition: color 300ms ease;
   }
-  .stack-tools {
-    font-size: var(--text-lead);
+  .layer-tools {
+    font-size: var(--text-small);
     font-weight: 700;
     color: var(--color-muted);
-    font-variant-numeric: tabular-nums;
-    transition: opacity 200ms ease;
+    text-align: right;
+    transition: color 300ms ease;
+  }
+  .stack[data-visiting] .layer:not([data-active]) .layer-name {
+    color: color-mix(in srgb, var(--color-muted) 60%, var(--color-bg));
+  }
+  .layer[data-active] .layer-name {
+    color: var(--color-accent);
+  }
+  .layer[data-active] .layer-tools {
+    color: var(--color-ink);
   }
 
-  /* Hover pulls one line forward and lets the rest recede. `scale` (not transform) so it
-     composes with the scroll animation below instead of being overridden by it. */
-  @media (hover: hover) and (pointer: fine) {
-    .stack-line:hover .stack-name {
-      color: var(--color-accent);
-      scale: 1.04;
+  /* Small phones: the picture needs the room more than the note does. */
+  @media (max-width: 40rem) and (max-height: 43rem) {
+    .stack-note {
+      display: none;
     }
-    ul:has(.stack-line:hover) .stack-line:not(:hover) > * {
-      opacity: 0.3;
+    .layer-name {
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .stack-copy {
+      width: 50%;
+      padding-top: 6.5rem;
+      padding-bottom: 7svh;
+    }
+    .layers {
+      gap: 2svh;
+    }
+    .layer {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .layer-name {
+      font-size: min(4.6vw, 7svh);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+    .layer-tools {
+      font-size: var(--text-body);
+      text-align: left;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .stack-line:hover .stack-name {
-      scale: none;
+    .stack {
+      height: auto;
     }
   }
-
-  @media (max-width: 40rem) {
-    .stack-line {
-      flex-direction: column;
-      margin-bottom: 1.25rem;
-    }
-    .stack-name {
-      font-size: 12vw;
-    }
-    .stack-tools {
-      font-size: var(--text-body);
-      margin-top: 0.25rem;
-    }
+  :global(html:not(.js)) .stack {
+    height: auto;
   }
 </style>

@@ -6,16 +6,14 @@ const hero = document.querySelector<HTMLElement>("[data-hero]");
 const intro = hero?.querySelector<HTMLElement>("[data-intro]");
 const canvas = intro?.querySelector<HTMLCanvasElement>("[data-intro-canvas]");
 const ctx = canvas?.getContext("2d");
+const light = hero?.querySelector<HTMLElement>("[data-intro-light]");
 const foot = hero?.querySelector<HTMLElement>("[data-intro-foot]");
 
 if (hero && intro && canvas && ctx) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    intro.remove();
     hero.toggleAttribute("data-revealed", true);
   } else {
-    const wide: string[] = JSON.parse(canvas.dataset.wide!);
-    const tall: string[] = JSON.parse(canvas.dataset.tall!);
-    const ground = getComputedStyle(document.documentElement).getPropertyValue("--color-bg").trim() || "#0e0a0d";
+    const ground = getComputedStyle(document.documentElement).getPropertyValue("--color-bg").trim() || "#0b1420";
     const STEMS = ["I", "Í", "T"]; // letters whose middle is a solid vertical stem
 
     let width = 0;
@@ -43,7 +41,7 @@ if (hero && intro && canvas && ctx) {
       canvas!.height = Math.round(height * dpr);
 
       // Portrait screens use the split title so each line can still fill the width.
-      const texts = (height > width * 1.2 ? tall : wide).map((line) => line.toUpperCase());
+      const texts = (JSON.parse(height > width * 1.2 ? canvas!.dataset.tall! : canvas!.dataset.wide!) as string[]).map((line) => line.toUpperCase());
 
       // Each line set to fill the width, like a poster block; the block shrinks only if it outgrows the height.
       setFont(100);
@@ -120,6 +118,11 @@ if (hero && intro && canvas && ctx) {
       if (t < 1) draw(t);
       intro!.style.opacity = String(t < 0.85 ? 1 : 1 - (t - 0.85) / 0.15);
       intro!.style.visibility = t >= 1 ? "hidden" : "visible";
+      if (light) {
+        const glow = clamp((0.6 - t) / 0.5);
+        light.style.opacity = String(glow);
+        light.style.visibility = glow > 0 ? "visible" : "hidden"; // no blending cost once inside
+      }
       if (foot) {
         const fade = clamp(1 - t * 5);
         foot.style.opacity = String(fade);

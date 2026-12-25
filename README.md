@@ -12,7 +12,7 @@ Live site: [Website](https://dev-portfolio-2026-six.vercel.app/)
 - **Scroll-scrubbed hero:** the hero is pinned while scrolling, and the scroll position picks the frame drawn on the canvas (WebP frames in `public/hero`).
 - **Scroll-linked content:** sections settle in as they scroll into view and recede as they leave, using CSS scroll-driven animations (`animation-timeline: view()`). Browsers without support fall back to a one-time reveal.
 - **Stack list hover:** the hovered line moves forward and the rest dim.
-- **Certificate wheel:** cards sit on the rim of a wheel that turns with buttons, arrow keys or drag (with momentum).
+- **Certificates:** one full-screen poster each, with the skill as a single huge word; each one slides over the last and opens full size.
 - **Prerequisite map:** picking a course highlights its full chain of prerequisites.
 - **English and Spanish:** separate routes (`/` and `/es`) using Astro i18n.
 - **Contact form:** sends through Web3Forms, no server needed, with success and error states.
@@ -25,6 +25,7 @@ Live site: [Website](https://dev-portfolio-2026-six.vercel.app/)
 | [Astro](https://astro.build) | Static site generation and i18n routing |
 | [Tailwind CSS v4](https://tailwindcss.com) | Styling through `@tailwindcss/vite` |
 | [TypeScript](https://www.typescriptlang.org) | Client scripts in `src/scripts` |
+| [Lenis](https://lenis.dev) | Delayed scroll for the mouse wheel |
 | [Google Fonts](https://fonts.google.com) | Chivo |
 
 ## Getting started
@@ -51,7 +52,8 @@ pnpm preview
 
 ```
 ├── public/
-│   ├── hero/            # Hero footage frames (WebP)
+│   ├── hero/            # Hero footage frames and About portrait (WebP)
+│   ├── phone/           # Phone footage frames: stack, contact (WebP)
 │   ├── certificate/     # Certificate images (WebP)
 │   ├── projects/        # Project screenshots, one folder per project (WebP)
 │   └── cv/              # Downloadable CV (PDF)
@@ -61,7 +63,7 @@ pnpm preview
 │   ├── i18n/            # English and Spanish copy
 │   ├── layouts/         # Base HTML layout
 │   ├── pages/           # Routes: / and /es
-│   ├── scripts/         # Client scripts: intro, hero, header, reveal, certificates, carousel, curriculum, contact
+│   ├── scripts/         # Client scripts: smooth, language, intro, hero, header, reveal, certificates, carousel, curriculum, contact
 │   └── styles/          # Global CSS and design tokens
 ├── astro.config.mjs
 └── package.json

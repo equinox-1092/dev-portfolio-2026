@@ -1,6 +1,7 @@
 ---
 import { getDictionary, type Locale } from "../i18n";
 import { site } from "../data/site";
+import PhoneStage from "./PhoneStage.astro";
 
 interface Props {
   locale: Locale;
@@ -9,6 +10,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDictionary(locale);
 const f = t.contact.form;
+const FRAMES = 72;
 const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || "";
 
 const rows = [
@@ -18,13 +20,29 @@ const rows = [
 ];
 ---
 
-<section id="contact" class="py-section">
-  <h2 class="display mb-10 px-gutter text-head sm:mb-14" data-settle>{t.contact.heading}</h2>
+<!-- The phone from Stack goes back together and turns on beside the form (scripts/scrub.ts). -->
+<section
+  id="contact"
+  class="contact"
+  data-scrub
+  data-frames={FRAMES}
+  data-lead="0.5"
+  data-tall-screens="0.9"
+  data-wide="/phone/close-w-"
+  data-tall="/phone/close-t-"
+>
+  <PhoneStage take="close" frames={FRAMES} />
+
+  <div class="contact-copy">
+  <div class="contact-open px-gutter">
+    <h2 class="display text-head">{t.contact.heading}</h2>
+    <p class="mt-6 max-w-[32ch] text-lead font-bold leading-snug">{t.contact.intro}</p>
+  </div>
 
   <ul data-reveal>
     {
       rows.map((row) => (
-        <li class="odd:bg-surface">
+        <li class="contact-line">
           <a
             href={row.href}
             class="contact-row px-gutter"
@@ -40,12 +58,10 @@ const rows = [
     }
   </ul>
 
-  <div class="mt-section grid gap-10 px-gutter lg:grid-cols-12" data-reveal>
-    <p class="text-lead font-bold leading-snug lg:col-span-5" data-settle>{t.contact.intro}</p>
-
+  <div class="contact-form px-gutter py-section" data-reveal>
     <form
       id="contact-form"
-      class="flex flex-col gap-5 lg:col-span-6 lg:col-start-7"
+      class="flex flex-col gap-5"
       data-success={f.success}
       data-error={f.error}
       data-network={f.network}
@@ -85,9 +101,69 @@ const rows = [
       </button>
     </form>
   </div>
+  </div>
 </section>
 
 <style>
+  .contact {
+    display: grid;
+  }
+  .contact > :global(*) {
+    grid-area: 1 / 1;
+  }
+  .contact-copy {
+    position: relative;
+    min-width: 0;
+  }
+  /* Phones: the heading holds the first screens with the phone; then links and form slide over it. */
+  .contact-open {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100svh;
+    margin-bottom: 45svh;
+    padding-bottom: 5svh;
+  }
+  @media not all and (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .contact-open {
+      position: sticky;
+      top: 0;
+    }
+    .contact-open ~ * {
+      position: relative;
+    }
+  }
+  .contact-line {
+    background: var(--color-bg);
+  }
+  .contact-line:nth-child(odd),
+  .field input,
+  .field textarea {
+    background: var(--color-surface);
+  }
+  .contact-form {
+    background: var(--color-bg);
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .contact-copy {
+      width: 46%;
+    }
+    .contact-open {
+      justify-content: center;
+      height: 80svh;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .contact-form {
+      background: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-open {
+      margin-bottom: 0;
+    }
+  }
+
   .contact-row {
     display: flex;
     flex-wrap: wrap;
@@ -97,7 +173,7 @@ const rows = [
     padding-block: clamp(1.25rem, 3vw, 2.25rem);
   }
   .contact-label {
-    font-size: var(--text-head);
+    font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5rem);
     transition: color 200ms ease;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -117,7 +193,6 @@ const rows = [
     width: 100%;
     padding: 0.875rem 1rem;
     font-weight: 400;
-    background: var(--color-surface);
     color: var(--color-ink);
     border: 2px solid transparent;
     transition: border-color 200ms ease;

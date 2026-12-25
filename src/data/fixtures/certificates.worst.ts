@@ -1,8 +1,8 @@
 import type { Certificate } from "../certificates";
 
-// Worst realistic case for the certificate wheel (break-ui). Testing only:
+// Worst realistic case for the certificate list (break-ui). Testing only:
 // run `PUBLIC_DATA=worst pnpm dev` (or build) to render the page with this list instead of the real one.
-// Covers: many items (wheel must not wrap onto itself), very long official titles and issuers,
+// Covers: many items, very long official titles and issuers,
 // month-only dates, and portrait/landscape images mixed.
 const images = [
   { image: "/certificate/certificado-1.webp", width: 1224, height: 948 },
