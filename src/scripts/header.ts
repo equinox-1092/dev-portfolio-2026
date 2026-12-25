@@ -3,32 +3,32 @@ const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
 const panel = document.getElementById("mobile-nav");
 const hero = document.querySelector<HTMLElement>("[data-hero]");
 
+const isOpen = () => panel?.hasAttribute("data-open") ?? false;
+
 // Transparent over the hero footage, solid once the page moves past it or the menu opens.
 function updateSolid() {
   if (!header) return;
   const pastHero = !hero || window.scrollY > hero.offsetHeight - header.offsetHeight;
-  header.toggleAttribute("data-solid", pastHero || !panel?.hidden);
+  header.toggleAttribute("data-solid", pastHero || isOpen());
 }
 
 function setOpen(open: boolean) {
   if (!toggle || !panel) return;
-  panel.hidden = !open;
+  panel.toggleAttribute("data-open", open);
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.textContent = open ? toggle.dataset.closeLabel! : toggle.dataset.openLabel!;
   updateSolid();
 }
 
-toggle?.addEventListener("click", () => setOpen(panel?.hidden ?? false));
+toggle?.addEventListener("click", () => setOpen(!isOpen()));
 panel?.addEventListener("click", (e) => {
   if ((e.target as HTMLElement).closest("a")) setOpen(false);
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && panel && !panel.hidden) {
+  if (e.key === "Escape" && isOpen()) {
     setOpen(false);
     toggle?.focus();
   }
 });
-document.addEventListener("languageswap", () => setOpen(!panel?.hidden));
 matchMedia("(min-width: 64rem)").addEventListener("change", () => setOpen(false));
 
 updateSolid();
