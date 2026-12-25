@@ -123,9 +123,13 @@ const rows = [
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    height: 100svh;
+    height: 100lvh;
     margin-bottom: 45svh;
-    padding-bottom: 5svh;
+    padding-bottom: calc(100lvh - 95svh);
+  }
+  .contact-open > * {
+    translate: 0 var(--bar);
+    transition: translate 500ms var(--ease-out);
   }
   @media not all and (min-width: 64rem) and (min-aspect-ratio: 1/1) {
     .contact-open {
@@ -156,6 +160,9 @@ const rows = [
       height: 80svh;
       margin-bottom: 0;
       padding-bottom: 0;
+    }
+    .contact-open > * {
+      translate: none;
     }
     .contact-form {
       background: none;

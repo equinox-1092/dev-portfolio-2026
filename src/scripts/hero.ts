@@ -85,8 +85,9 @@ if (hero && canvas && ctx) {
 
   // Each chapter owns a window of the scroll: it rises in, holds, then lifts away.
   const span = 0.8 / chapters.length;
-  const introPx = () => Number(hero.dataset.introScreens ?? 0) * window.innerHeight;
-  const scrubPx = () => hero.offsetHeight - window.innerHeight - introPx();
+  // Measured on the pinned screen, not the window: a phone's window changes height as its bars hide.
+  const introPx = () => Number(hero.dataset.introScreens ?? 0) * canvas!.clientHeight;
+  const scrubPx = () => hero.offsetHeight - canvas!.clientHeight - introPx();
 
   function setChapters(progress: number) {
     chapters.forEach((el, i) => {

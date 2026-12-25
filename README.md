@@ -1,36 +1,44 @@
-# Matías Díaz · Software Engineer Portfolio
+<p align="center">
+  <img src="./assets/readme/hero.webp" width="100%" alt="Opening screen of the portfolio: the words Portfolio and Matías in huge green letters on black, with a photo of Matías Díaz showing through them">
+</p>
 
-Personal portfolio built with Astro, Tailwind CSS and TypeScript.
+# Matías Díaz, front-end portfolio
 
-![Portfolio screenshot](https://imgur.com/IpzwaKg.png)
+A portfolio you scroll through like a film. The page opens on a title, the camera flies into one of its letters, and the footage behind it follows your scroll. It is a static Astro site with plain TypeScript, no UI framework, in English and Spanish.
 
-Live site: [Website](https://dev-portfolio-2026-six.vercel.app/)
+**[Open the site](https://dev-portfolio-2026-six.vercel.app/)** · [Versión en español](https://dev-portfolio-2026-six.vercel.app/es/)
 
-## Features
+## How the scroll works
 
-- **Scroll-driven intro:** the title is cut out of a solid layer, with the first frame as a poster in the page's colours showing through the letters. It dissolves into the footage. Scrolling flies the camera into one letter until the hero is revealed. Drawn on a 2D canvas.
-- **Scroll-scrubbed hero:** the hero is pinned while scrolling, and the scroll position picks the frame drawn on the canvas (WebP frames in `public/hero`).
-- **Scroll-linked content:** sections settle in as they scroll into view and recede as they leave, using CSS scroll-driven animations (`animation-timeline: view()`). Browsers without support fall back to a one-time reveal.
-- **Stack list hover:** the hovered line moves forward and the rest dim.
-- **Certificates:** one full-screen poster each, with the skill as a single huge word; each one slides over the last and opens full size.
-- **Prerequisite map:** picking a course highlights its full chain of prerequisites.
-- **English and Spanish:** separate routes (`/` and `/es`) using Astro i18n.
-- **Contact form:** sends through Web3Forms, no server needed, with success and error states.
-- **Accessible motion:** every animation has a `prefers-reduced-motion` alternative, and hover effects only apply on devices with a real pointer.
+<p align="center">
+  <img src="./assets/readme/scroll.webp" width="100%" alt="Three moments of the same scroll, left to right: flying through a letter, arriving at the hero, and the hero with the line I build it in React">
+</p>
 
-## Tech stack
+1. **The title is a cut-out.** A 2D canvas draws a solid layer with the letters removed, and a poster of the first frame shows through them.
+2. **Scrolling flies the camera into a letter.** The poster dissolves into the footage on the way in.
+3. **The hero stays pinned.** From there, the scroll position picks which of 120 WebP frames is on screen, so the footage plays forwards and backwards with the wheel. Tall screens get their own upright take.
 
-| Technology | Purpose |
-|---|---|
-| [Astro](https://astro.build) | Static site generation and i18n routing |
-| [Tailwind CSS v4](https://tailwindcss.com) | Styling through `@tailwindcss/vite` |
-| [TypeScript](https://www.typescriptlang.org) | Client scripts in `src/scripts` |
-| [Lenis](https://lenis.dev) | Delayed scroll for the mouse wheel |
-| [Google Fonts](https://fonts.google.com) | Chivo |
+## What is inside
 
-## Getting started
+<p align="center">
+  <img src="./assets/readme/sections.webp" width="100%" alt="Four sections of the site: the stack with an exploded phone, the DailyWise project, the SQL certificate poster, and the EduGraph course map with a chain of prerequisites highlighted">
+</p>
 
-Requirements: **Node.js** 22.12.0 or newer, and **pnpm** (npm also works).
+- **Stack:** a phone comes apart as you scroll, and each layer lights up with the technologies it stands for.
+- **DailyWise:** a personal finance app and its landing page, shown in a carousel of real screens.
+- **EduGraph:** pick a course on the map and it highlights every course you have to pass first.
+- **Certificates:** one full-screen poster per skill. Each slides over the last, and opens full size.
+- **Contact form:** sends through [Web3Forms](https://web3forms.com), with no server of its own.
+
+Details that hold it together:
+
+- **Buttons report the real result.** A circle spins while the CV downloads, a site answers or a message is sent, then closes into a check or a cross.
+- **Language switches in place.** `/` and `/es` are separate pages, but changing language keeps your scroll position.
+- **Motion is optional.** Animations have a calmer version for `prefers-reduced-motion`, and hover effects only run on devices with a real pointer.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22.12 or newer and [pnpm](https://pnpm.io).
 
 ```bash
 git clone https://github.com/equinox-1092/dev-portfolio-2026.git
@@ -39,40 +47,40 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321).
+Then open [http://localhost:4321](http://localhost:4321). For a production build, run `pnpm build` and `pnpm preview`.
 
-Production build:
+The site runs without any configuration. Only the contact form needs a key: create a `.env` file with your own Web3Forms access key.
 
 ```bash
-pnpm build
-pnpm preview
+PUBLIC_WEB3FORMS_KEY=your-access-key
 ```
 
-## Project structure
+## Where things live
 
+```text
+public/
+├── hero/           Hero frames, title posters and About portrait
+├── phone/          Phone frames for the stack and contact sections
+├── certificate/    Certificate images
+├── projects/       Project screenshots, one folder per project
+└── cv/             CV in PDF
+src/
+├── components/     One file per section, plus shared pieces
+├── data/           Site info, projects and certificates
+├── i18n/           All the copy, in English and Spanish
+├── layouts/        Base HTML
+├── pages/          Routes: / and /es
+├── scripts/        Browser behaviour, one file per feature
+└── styles/         Design tokens and global CSS
 ```
-├── public/
-│   ├── hero/            # Hero footage frames and About portrait (WebP)
-│   ├── phone/           # Phone footage frames: stack, contact (WebP)
-│   ├── certificate/     # Certificate images (WebP)
-│   ├── projects/        # Project screenshots, one folder per project (WebP)
-│   └── cv/              # Downloadable CV (PDF)
-├── src/
-│   ├── components/      # Sections: Hero, About, Stack, Projects, Certificates, Contact, Footer
-│   ├── data/            # Site info, projects and certificates
-│   ├── i18n/            # English and Spanish copy
-│   ├── layouts/         # Base HTML layout
-│   ├── pages/           # Routes: / and /es
-│   ├── scripts/         # Client scripts: smooth, language, intro, hero, header, reveal, certificates, carousel, curriculum, contact
-│   └── styles/          # Global CSS and design tokens
-├── astro.config.mjs
-└── package.json
-```
+
+Colours, type and easing are tokens at the top of `src/styles/global.css`. To add a project, describe it in `src/data/projects.ts` and write its copy in both files under `src/i18n/`.
+
+**Built with** [Astro 7](https://astro.build), [Tailwind CSS 4](https://tailwindcss.com), [TypeScript](https://www.typescriptlang.org), [Lenis](https://lenis.dev) for the smooth wheel scroll, and the [Chivo](https://fonts.google.com/specimen/Chivo) typeface.
 
 ## Contact
 
-- **GitHub:** [equinox-1092](https://github.com/equinox-1092)
-- **LinkedIn:** [Matías Díaz](https://linkedin.com/in/matias-diaz-7aa06831b)
+[LinkedIn](https://linkedin.com/in/matias-diaz-7aa06831b) · [GitHub](https://github.com/equinox-1092)
 
 ## License
 

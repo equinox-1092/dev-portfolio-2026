@@ -116,7 +116,7 @@ function setup(section: HTMLElement) {
 
   function update() {
     const rect = section.getBoundingClientRect();
-    const vh = window.innerHeight;
+    const vh = canvas!.parentElement!.clientHeight; // the pinned screen: steady while a phone's bars hide
     if (!started && rect.top < vh * 3 && rect.bottom > -vh) {
       started = true;
       load();

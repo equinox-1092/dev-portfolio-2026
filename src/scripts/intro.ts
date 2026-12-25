@@ -38,6 +38,7 @@ if (hero && intro && canvas && ctx) {
     function layout() {
       width = intro!.clientWidth;
       height = intro!.clientHeight;
+      const seen = hero!.querySelector(".hero-ui")!.clientHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
@@ -52,10 +53,11 @@ if (hero && intro && canvas && ctx) {
       // From one baseline to the next: a gap between capitals, or more where an accent needs the room.
       const step = (s: number[], i: number) => (i ? Math.max(s[i] * RISE + s[0] * 0.12, s[i] * rises[i] + s[0] * 0.05) : s[i] * RISE);
       const blockOf = (s: number[]) => s.reduce((sum, _, i) => sum + step(s, i), 0);
-      const fit = Math.min(1, (height * 0.66) / blockOf(sizes));
+      const fit = Math.min(1, (seen * 0.66) / blockOf(sizes));
       sizes = sizes.map((s) => s * fit);
 
-      let baseline = (height - blockOf(sizes)) / 2;
+      // Centred in what a phone shows with its bars out, which is how the page opens.
+      let baseline = (seen - blockOf(sizes)) / 2;
       lines = texts.map((text, i) => {
         baseline += step(sizes, i);
         setFont(sizes[i]);
@@ -114,7 +116,7 @@ if (hero && intro && canvas && ctx) {
 
     function update() {
       frame = 0;
-      const introPx = Number(hero!.dataset.introScreens) * window.innerHeight;
+      const introPx = Number(hero!.dataset.introScreens) * height;
       const t = clamp(-hero!.getBoundingClientRect().top / introPx);
       if (t === lastT) return; // nothing moved (e.g. scrolling far below the hero)
       lastT = t;

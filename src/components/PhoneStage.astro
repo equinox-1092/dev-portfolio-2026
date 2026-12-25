@@ -22,7 +22,7 @@ const last = String(frames).padStart(3, "0");
   .stage {
     position: sticky;
     top: 0;
-    height: 100svh;
+    height: 100lvh;
     overflow: hidden;
   }
   .stage img,
@@ -32,13 +32,23 @@ const last = String(frames).padStart(3, "0");
     width: 100%;
     height: 100%;
   }
+  /* Upright, the phone keeps its size and stays centred between the heading and what is below. */
+  .stage canvas {
+    height: 100svh;
+    translate: 0 calc(var(--bar) / 2);
+    transition: translate 500ms var(--ease-out);
+  }
   /* Same place the canvas draws it on tall screens (scripts/scrub.ts). */
   .stage img {
-    top: 12.5%;
-    height: 88%;
+    top: 12.5svh;
+    height: 88svh;
     object-fit: contain;
   }
   @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .stage canvas {
+      height: 100%;
+      translate: none;
+    }
     .stage img {
       top: 0;
       height: 100%;

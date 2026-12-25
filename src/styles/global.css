@@ -28,6 +28,13 @@
 }
 
 @layer base {
+  /* Height a phone browser has freed by hiding its bars: 0 while they show, and always 0 on a computer.
+     Pinned screens are as tall as the largest viewport (lvh), so nothing shows below them; what sits
+     at their bottom is placed for the smallest one (svh) and moves down by this much. */
+  :root {
+    --bar: calc(100dvh - 100svh);
+  }
+
   html {
     background: var(--color-bg);
     color: var(--color-ink);
