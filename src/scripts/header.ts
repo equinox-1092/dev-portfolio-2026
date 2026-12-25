@@ -35,7 +35,7 @@ updateSolid();
 window.addEventListener("scroll", updateSolid, { passive: true });
 
 // The bar stays out of the way until the intro has opened onto the hero (scripts/intro.ts sets
-// data-revealed). Keyboard focus still brings it back (see :focus-within in Header.astro).
+// data-revealed). Keyboard focus still brings it back (see :focus-visible in Header.astro).
 if (header && hero) {
   const syncAway = () => header.toggleAttribute("data-away", !hero.hasAttribute("data-revealed"));
   syncAway();
@@ -47,13 +47,12 @@ const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
 const spy = new IntersectionObserver(
   (entries) =>
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      navLinks.forEach((link) => {
-        if (link.dataset.nav === entry.target.id) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
+      const link = [...navLinks].find((l) => l.dataset.nav === entry.target.id);
+      // Cleared on leaving too, so nothing stays marked back in the hero.
+      if (entry.isIntersecting) link?.setAttribute("aria-current", "true");
+      else link?.removeAttribute("aria-current");
     }),
-  { rootMargin: "-45% 0px -50% 0px" },
+  { rootMargin: "-50% 0px -50% 0px" },
 );
 navLinks.forEach((link) => {
   const section = document.getElementById(link.dataset.nav!);

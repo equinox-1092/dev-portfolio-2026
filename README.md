@@ -8,7 +8,7 @@ Live site: [Website](https://dev-portfolio-2026-six.vercel.app/)
 
 ## Features
 
-- **Scroll-driven intro:** the title is cut out of a solid layer with the hero footage showing through the letters. Scrolling flies the camera into one letter until the hero is revealed. Drawn on a 2D canvas.
+- **Scroll-driven intro:** the title is cut out of a solid layer, with the first frame as a poster in the page's colours showing through the letters. It dissolves into the footage. Scrolling flies the camera into one letter until the hero is revealed. Drawn on a 2D canvas.
 - **Scroll-scrubbed hero:** the hero is pinned while scrolling, and the scroll position picks the frame drawn on the canvas (WebP frames in `public/hero`).
 - **Scroll-linked content:** sections settle in as they scroll into view and recede as they leave, using CSS scroll-driven animations (`animation-timeline: view()`). Browsers without support fall back to a one-time reveal.
 - **Stack list hover:** the hovered line moves forward and the rest dim.

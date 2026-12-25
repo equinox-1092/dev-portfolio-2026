@@ -1,4 +1,5 @@
 ---
+import LoadIcon from "./LoadIcon.astro";
 import { getDictionary, type Locale } from "../i18n";
 import { site } from "../data/site";
 import PhoneStage from "./PhoneStage.astro";
@@ -45,7 +46,7 @@ const rows = [
         <li class="contact-line">
           <a
             href={row.href}
-            class="contact-row px-gutter"
+            class="contact-row press px-gutter"
             data-settle
             {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             {...(row.download ? { download: "" } : {})}
@@ -94,11 +95,13 @@ const rows = [
         <textarea name="message" rows="5" required placeholder={f.messagePlaceholder}></textarea>
       </label>
 
-      <p role="status" class="status empty:hidden" data-status></p>
-
       <button type="submit" class="btn self-start" data-submit>
-        <span data-submit-label>{f.send}</span>
+        <span class="btn-label">{f.send}</span>
+        <LoadIcon />
       </button>
+
+      <!-- Below the button, so the answer never pushes its check or cross away. -->
+      <p role="status" class="status empty:hidden" data-status></p>
     </form>
   </div>
   </div>
@@ -174,11 +177,17 @@ const rows = [
   }
   .contact-label {
     font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5rem);
-    transition: color 200ms ease;
+    transition:
+      color 200ms ease,
+      transform 300ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .contact-row:hover .contact-label {
       color: var(--color-accent);
+      transform: translateX(0.75rem);
+    }
+    .field :is(input, textarea):hover:not(:focus-visible) {
+      border-color: var(--color-moss);
     }
   }
 
@@ -195,6 +204,7 @@ const rows = [
     font-weight: 400;
     color: var(--color-ink);
     border: 2px solid transparent;
+    border-radius: var(--radius-control);
     transition: border-color 200ms ease;
   }
   .field input::placeholder,
@@ -212,6 +222,7 @@ const rows = [
 
   .status {
     padding: 1rem;
+    border-radius: var(--radius-control);
     font-weight: 700;
     background: var(--color-surface);
   }
@@ -224,7 +235,6 @@ const rows = [
     color: var(--color-accent-ink);
   }
   [data-submit]:disabled {
-    opacity: 0.6;
     cursor: progress;
   }
 </style>

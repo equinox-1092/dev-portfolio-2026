@@ -24,7 +24,7 @@ const links = [
   data-header
 >
   <div class="flex h-16 items-center justify-between gap-6 px-gutter">
-    <a href="#top" class="font-black uppercase tracking-tight text-ink">
+    <a href="#top" class="font-black uppercase tracking-tight text-ink transition-colors hover:text-accent">
       {site.name}
     </a>
 
@@ -55,7 +55,7 @@ const links = [
       </a>
       <button
         type="button"
-        class="h-11 bg-ink px-4 font-bold text-small text-bg lg:hidden"
+        class="btn btn-ghost min-h-11 px-4 py-0 text-small lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-menu-toggle
@@ -77,7 +77,7 @@ const links = [
       {
         links.map((link) => (
           <li>
-            <a href={link.href} class="display block py-2 text-[clamp(2.5rem,12vw,4rem)]">
+            <a href={link.href} class="display block py-2 text-[clamp(2.5rem,12vw,4rem)] active:text-accent">
               {link.label}
             </a>
           </li>
@@ -97,14 +97,14 @@ const links = [
       opacity 400ms var(--ease-out);
   }
   /* Hidden during the intro; slides down when the hero opens, or when a key press moves focus into it. */
-  .site-header[data-away]:not(:focus-within) {
+  .site-header[data-away]:not(:has(:focus-visible)) {
     transform: translateY(-100%);
     opacity: 0;
     pointer-events: none;
     transition-duration: 200ms;
   }
   @media (prefers-reduced-motion: reduce) {
-    .site-header[data-away]:not(:focus-within) {
+    .site-header[data-away]:not(:has(:focus-visible)) {
       transform: none;
     }
   }
@@ -117,12 +117,28 @@ const links = [
     padding-block: 0.5rem;
     transition: color 200ms ease;
   }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 250ms var(--ease-out);
+  }
   .nav-link[aria-current="true"] {
     color: var(--color-accent);
+  }
+  .nav-link[aria-current="true"]::after {
+    transform: none;
   }
   @media (hover: hover) and (pointer: fine) {
     .nav-link:hover {
       color: var(--color-accent);
+    }
+    .nav-link:hover::after {
+      transform: none;
     }
   }
 

@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0b1420;
-  --color-surface: #17304a;
-  --color-ink: #eef2f4;
-  --color-muted: #afbfcb;
-  --color-accent: #dda33f;
-  --color-accent-ink: #0b1420;
+  --color-bg: #0c0c0a;
+  --color-surface: #1d2015;
+  --color-ink: #f2f4ea;
+  --color-muted: #b7bca8;
+  --color-accent: #b8c93a;
+  --color-accent-ink: #0c0c0a;
+  --color-moss: #48521c;
 
   --font-sans: "Chivo", system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1); /* a pressed control letting go */
+
+  --radius-control: 0.75rem; /* what can be pressed or typed in; surfaces stay square */
 
   --text-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -29,7 +33,7 @@
     color: var(--color-ink);
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: #35536f var(--color-bg);
+    scrollbar-color: var(--color-moss) var(--color-bg);
     caret-color: var(--color-accent);
   }
 
@@ -85,8 +89,14 @@
     overflow-wrap: anywhere;
   }
 
-  /* One button shape for the whole page: a flat, square-cornered block. */
+  /* One button shape for the whole page: a flat, rounded block. Hovering fills it from below with
+     --hover; a section on another ground only changes these four colours. */
   .btn {
+    --fill: var(--color-accent);
+    --on-fill: var(--color-accent-ink);
+    --hover: var(--color-ink);
+    --on-hover: var(--color-bg);
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -94,27 +104,146 @@
     min-height: 3rem;
     padding: 0.75rem 1.5rem;
     font-weight: 700;
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
+    border-radius: var(--radius-control);
+    background: var(--fill);
+    color: var(--on-fill);
     transition:
-      transform 140ms var(--ease-out),
-      background-color 200ms ease;
-  }
-  .btn:active:not(:disabled) {
-    transform: scale(0.97);
+      transform 320ms var(--ease-spring),
+      color 200ms ease;
   }
   .btn-ghost {
-    background: var(--color-ink);
-    color: var(--color-bg);
+    --fill: var(--color-ink);
+    --on-fill: var(--color-bg);
+    --hover: var(--color-accent);
+    --on-hover: var(--color-accent-ink);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--hover);
+    transform: translateY(101%);
+    transition: transform 280ms var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.96);
+    transition-duration: 100ms;
   }
   @media (hover: hover) and (pointer: fine) {
     .btn:hover:not(:disabled) {
-      background: var(--color-ink);
-      color: var(--color-bg);
+      color: var(--on-hover);
     }
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--color-accent);
-      color: var(--color-accent-ink);
+    .btn:hover:not(:disabled)::before {
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn::before {
+      opacity: 0;
+      transform: none;
+      transition: opacity 200ms ease;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+  }
+
+  /* The wave a click sends out from the pointer (scripts/press.ts animates it). */
+  .btn,
+  .press {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after,
+  .press::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Loading: the label steps aside, so the button keeps its size, and the circle takes the room.
+     It spins open and closes into a check or a cross (components/LoadIcon.astro). */
+  .btn-label {
+    transition: transform 250ms var(--ease-out);
+  }
+  .load-icon {
+    position: absolute;
+    top: calc(50% - 0.625rem);
+    right: 0.75rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 200ms ease,
+      transform 250ms var(--ease-out);
+  }
+  .load-icon * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .load-ring {
+    transform-origin: 50% 50%;
+  }
+  :is(.load-check, .load-cross) {
+    opacity: 0; /* a round cap leaves a dot even on an undrawn line */
+  }
+  .btn[data-load] {
+    .btn-label {
+      transform: translateX(-1rem);
+    }
+    .load-icon {
+      opacity: 1;
+      transform: none;
+    }
+    .load-ring {
+      stroke-dashoffset: 0.35;
+      transition: stroke-dashoffset 300ms var(--ease-out);
+      animation: load-spin 800ms linear infinite;
+    }
+  }
+  .btn[data-load="loading"] {
+    cursor: progress;
+  }
+  .btn:is([data-load="done"], [data-load="failed"]) .load-ring {
+    stroke-dashoffset: 0;
+  }
+  .btn[data-load="done"] .load-check,
+  .btn[data-load="failed"] .load-cross {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 350ms 120ms var(--ease-out);
+  }
+  @keyframes load-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn[data-load] .load-ring {
+      animation: load-pulse 1.2s ease-in-out infinite alternate;
+    }
+    .btn:is([data-load="done"], [data-load="failed"]) .load-ring {
+      animation: none;
+    }
+    .btn[data-load] :is(.load-ring, .load-check, .load-cross) {
+      transition: none;
+    }
+    @keyframes load-pulse {
+      to {
+        opacity: 0.35;
+      }
     }
   }
 
@@ -127,6 +256,15 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
+    transition: text-underline-offset 200ms var(--ease-out);
+  }
+  .text-link:active {
+    opacity: 0.6;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+      text-underline-offset: 0.4em;
+    }
   }
 
   .icon-btn {
@@ -136,6 +274,7 @@
   .icon-btn svg {
     width: 1.25rem;
     height: 1.25rem;
+    transition: transform 200ms var(--ease-out);
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;

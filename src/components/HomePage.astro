@@ -8,13 +8,14 @@ import Projects from "./Projects.astro";
 import Certificates from "./Certificates.astro";
 import Contact from "./Contact.astro";
 import Footer from "./Footer.astro";
-import type { Locale } from "../i18n";
+import { getDictionary, type Locale } from "../i18n";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
+const { load } = getDictionary(locale);
 ---
 
 <Layout locale={locale}>
@@ -26,6 +27,8 @@ const { locale } = Astro.props;
     <Projects locale={locale} />
     <Certificates locale={locale} />
     <Contact locale={locale} />
+    <!-- Says for screen readers what a button's circle shows (scripts/load.ts). -->
+    <p class="sr-only" role="status" data-load-status data-loading={load.loading} data-done={load.done} data-failed={load.failed}></p>
   </main>
   <Footer locale={locale} />
 </Layout>

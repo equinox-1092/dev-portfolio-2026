@@ -1,4 +1,5 @@
 ---
+import LoadIcon from "./LoadIcon.astro";
 import { getDictionary, type Locale } from "../i18n";
 import { projects } from "../data/projects";
 import CurriculumMap from "./CurriculumMap.astro";
@@ -48,13 +49,20 @@ const t = getDictionary(locale);
 
               <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
                 {project.site && (
-                  <a href={project.site[locale]} target="_blank" rel="noopener noreferrer" class="btn">
-                    {t.work.site}
+                  <a href={project.site[locale]} target="_blank" rel="noopener noreferrer" class="btn" data-loads>
+                    <span class="btn-label">{t.work.site}</span>
+                    <LoadIcon />
                   </a>
                 )}
-                {project.repo && (
-                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class={project.site ? "text-link" : "btn"}>
+                {project.repo && project.site && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class="text-link">
                     {project.siteRepo ? t.work.appRepo : t.work.repo}
+                  </a>
+                )}
+                {project.repo && !project.site && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class="btn" data-loads>
+                    <span class="btn-label">{t.work.repo}</span>
+                    <LoadIcon />
                   </a>
                 )}
                 {project.siteRepo && (
@@ -100,10 +108,8 @@ const t = getDictionary(locale);
     background: var(--color-bg);
     color: var(--color-ink);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .work :global(.btn:hover) {
-      background: var(--color-bg);
-      color: var(--color-ink);
-    }
+  .work :global(.btn:not(.btn-ghost)) {
+    --hover: var(--color-bg);
+    --on-hover: var(--color-ink);
   }
 </style>

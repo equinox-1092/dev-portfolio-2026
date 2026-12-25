@@ -1,0 +1,10 @@
+---
+// The circle beside a button's label: spins while it loads, then closes into a check or a cross.
+// States come from data-load on the button (scripts/load.ts); styles in styles/global.css.
+---
+
+<svg class="load-icon" viewBox="0 0 24 24" aria-hidden="true">
+  <circle class="load-ring" cx="12" cy="12" r="9.5" pathLength="1"></circle>
+  <path class="load-check" d="M7.5 12.5l3 3 6-6.5" pathLength="1"></path>
+  <path class="load-cross" d="M8.75 8.75l6.5 6.5M15.25 8.75l-6.5 6.5" pathLength="1"></path>
+</svg>

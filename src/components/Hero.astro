@@ -1,4 +1,5 @@
 ---
+import LoadIcon from "./LoadIcon.astro";
 import { getDictionary, type Locale } from "../i18n";
 import { site } from "../data/site";
 
@@ -38,7 +39,7 @@ const { wide, tall, frameCount } = site.hero;
         <div class="hero-copy">
           <p class="max-w-[30ch] text-lead font-bold leading-snug text-ink">{t.hero.lead}</p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href={site.cv} download class="btn">{t.hero.cv}</a>
+            <a href={site.cv} download class="btn" data-loads><span class="btn-label">{t.hero.cv}</span><LoadIcon /></a>
             <a href="#work" class="btn btn-ghost">{t.hero.work}</a>
           </div>
         </div>
@@ -63,8 +64,12 @@ const { wide, tall, frameCount } = site.hero;
       <p class="hero-word display" data-hero-word aria-hidden="true"><span>Matías</span></p>
     </div>
 
-    <!-- Lifts the dark footage inside the letters so the title reads; fades as the camera flies in. -->
-    <div class="intro-light absolute inset-0" data-intro-light aria-hidden="true"></div>
+    <!-- The first frame as a poster in the page's colours, so the letters read whole over the dark
+         ground; it dissolves into the footage as the camera flies in. Same framing as the footage. -->
+    <picture class="intro-light absolute inset-0" data-intro-light aria-hidden="true">
+      <source media="(max-aspect-ratio: 1/1)" srcset="/hero/title-t.webp" />
+      <img src="/hero/title-w.webp" alt="" class="h-full w-full object-cover" />
+    </picture>
 
     <!-- The title as a window onto the footage. Purely visual: the h1 below carries the name. -->
     <div class="intro absolute inset-0" data-intro aria-hidden="true">
@@ -79,7 +84,8 @@ const { wide, tall, frameCount } = site.hero;
 
     <!-- The page title, legible from the first frame; it fades (not hides) so assistive tech keeps it. -->
     <div class="intro-foot" data-intro-foot>
-      <h1 class="intro-title">{t.hero.title}</h1>
+      {/* Word joiners: a narrow screen must not split "front-end" at its hyphen. */}
+      <h1 class="intro-title">{t.hero.title.replace("front-end", "front\u2060-\u2060end")}</h1>
       <p class="intro-hint" aria-hidden="true">{t.intro.hint}</p>
     </div>
   </div>
@@ -92,7 +98,7 @@ const { wide, tall, frameCount } = site.hero;
 
   /* Neutral scrim so the type reads over the footage. */
   .scrim {
-    background: linear-gradient(to top, rgb(11 20 32 / 0.9), rgb(11 20 32 / 0) 50%, rgb(11 20 32 / 0.45)); /* taste-skill-ignore */
+    background: linear-gradient(to top, rgb(12 12 10 / 0.9), rgb(12 12 10 / 0) 50%, rgb(12 12 10 / 0.45)); /* taste-skill-ignore */
   }
 
   /* Intro: only exists with JS and motion; without either, the hero shows as is. */
@@ -104,8 +110,7 @@ const { wide, tall, frameCount } = site.hero;
     display: block;
   }
   .intro-light {
-    background: #6d8ca6;
-    mix-blend-mode: screen;
+    background: var(--color-accent); /* the letters are solid until the poster loads */
   }
   /* Its own layer: the last stretch of the zoom is a compositor scale (see scripts/intro.ts). */
   .intro canvas {
@@ -218,7 +223,13 @@ const { wide, tall, frameCount } = site.hero;
     font-weight: 700;
     text-align: left;
     color: var(--color-muted);
-    transition: color 200ms ease;
+    transition:
+      color 200ms ease,
+      transform 320ms var(--ease-spring);
+  }
+  .step:active {
+    transform: scale(0.96);
+    transition-duration: 100ms;
   }
   .step[aria-current="step"] {
     color: var(--color-ink);
