@@ -2,6 +2,7 @@
 import { getDictionary, type Locale } from "../i18n";
 import { projects } from "../data/projects";
 import CurriculumMap from "./CurriculumMap.astro";
+import ProjectScreens from "./ProjectScreens.astro";
 
 interface Props {
   locale: Locale;
@@ -45,14 +46,32 @@ const t = getDictionary(locale);
                 </div>
               </dl>
 
-              {project.repo && (
-                <a href={project.repo} target="_blank" rel="noopener noreferrer" class="btn mt-10">
-                  {t.work.repo}
-                </a>
-              )}
+              <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {project.site && (
+                  <a href={project.site[locale]} target="_blank" rel="noopener noreferrer" class="btn">
+                    {t.work.site}
+                  </a>
+                )}
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class={project.site ? "work-link" : "btn"}>
+                    {project.siteRepo ? t.work.appRepo : t.work.repo}
+                  </a>
+                )}
+                {project.siteRepo && (
+                  <a href={project.siteRepo} target="_blank" rel="noopener noreferrer" class="work-link">
+                    {t.work.siteRepo}
+                  </a>
+                )}
+              </div>
             </div>
 
-            {project.curriculum && project.curriculum.length > 0 && (
+            {"screens" in copy && (
+              <div class="lg:col-span-7">
+                <ProjectScreens id={project.id} locale={locale} copy={copy} />
+              </div>
+            )}
+
+            {project.curriculum && project.curriculum.length > 0 && "courses" in copy && (
               <div class="lg:col-span-7">
                 <CurriculumMap project={project} cycleLabel={t.work.cycle} copy={copy} />
               </div>
@@ -68,6 +87,16 @@ const t = getDictionary(locale);
   .project-name {
     font-size: var(--text-poster);
     overflow-wrap: anywhere;
+  }
+  /* Underlined text link with a full-size touch area. */
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
   .work ::selection {
     background: var(--color-bg);

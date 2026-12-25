@@ -1,0 +1,120 @@
+---
+import { fmt, getDictionary, type Dictionary, type Locale } from "../i18n";
+import type { ProjectId } from "../data/projects";
+
+interface Props {
+  id: ProjectId;
+  locale: Locale;
+  copy: Dictionary["work"]["projects"]["dailywise"];
+}
+
+const { id, locale, copy } = Astro.props;
+const position = getDictionary(locale).certificates.position;
+const base = `/projects/${id}`;
+const screens = Object.entries(copy.screens);
+const total = screens.length + 1;
+---
+
+<!-- The live site, then real app screens, one at a time. Images live in public/projects/<id>/. -->
+<div data-ui data-carousel class="screens bg-bg py-5 text-ink sm:py-8" role="group" aria-label={copy.carousel}>
+  <div class="frame">
+    <ul class="track" data-track tabindex="0" aria-label={copy.carousel}>
+      <li class="slide slide-site" data-label={copy.siteLabel} data-note="" data-position={fmt(position, { n: 1, total })}>
+        <picture>
+          <source media="(max-width: 639px)" srcset={`${base}/landing-${locale}-m.webp`} width="480" height="1039" />
+          <img src={`${base}/landing-${locale}.webp`} alt={copy.siteAlt} width="1600" height="1000" loading="lazy" decoding="async" draggable="false" />
+        </picture>
+      </li>
+      {
+        screens.map(([name, screen], i) => (
+          <li class="slide" data-label={screen.label} data-note={copy.screensNote} data-position={fmt(position, { n: i + 2, total })}>
+            <img src={`${base}/${name}.webp`} alt={screen.alt} width="480" height="1039" loading="lazy" decoding="async" draggable="false" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="mt-6 flex items-center justify-between gap-4 px-5 sm:px-8">
+    <div class="min-h-[4.75rem] sm:min-h-0" aria-live="polite">
+      <p class="font-black" data-label>{copy.siteLabel}</p>
+      <p class="text-small text-muted"><span data-position>{fmt(position, { n: 1, total })}</span><span data-note></span></p>
+    </div>
+    <div class="nav flex shrink-0 gap-3">
+      <button type="button" class="btn btn-ghost icon-btn" aria-label={copy.prev} data-prev disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="btn btn-ghost icon-btn" aria-label={copy.next} data-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .frame {
+    container-type: inline-size;
+  }
+  /* Every slide shares one height; the side padding lets the first and the last one sit in the centre. */
+  .track {
+    --h: 25rem;
+    --phone: calc(var(--h) * 0.462);
+    --site: var(--phone);
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    padding-inline: calc((100cqw - var(--site)) / 2) calc((100cqw - var(--phone)) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .track:focus-visible {
+    outline-offset: -3px;
+  }
+  .slide {
+    flex: none;
+    width: var(--phone);
+    height: var(--h);
+    scroll-snap-align: center;
+    transition: opacity 300ms ease;
+  }
+  .slide-site {
+    width: var(--site);
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .track.is-on .slide:not([data-current]) {
+    opacity: 0.4;
+    cursor: pointer;
+  }
+  @media (min-width: 640px) {
+    .track {
+      --h: min(26rem, 54cqw);
+      --site: calc(var(--h) * 1.6);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .screens .nav .btn.btn-ghost:hover:not(:disabled) {
+      background: var(--color-accent);
+      color: var(--color-accent-ink);
+    }
+    .screens .nav .btn.btn-ghost:hover:disabled {
+      background: var(--color-ink);
+      color: var(--color-bg);
+    }
+    .track.is-on .slide:not([data-current]):hover {
+      opacity: 0.7;
+    }
+  }
+</style>
+
+<script>
+  import "../scripts/carousel";
+</script>

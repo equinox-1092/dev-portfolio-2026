@@ -5,7 +5,7 @@ import type { Project } from "../data/projects";
 interface Props {
   project: Project;
   cycleLabel: string;
-  copy: Dictionary["work"]["projects"][Project["id"]];
+  copy: Dictionary["work"]["projects"]["edugraph"];
 }
 
 const { project, cycleLabel, copy } = Astro.props;
