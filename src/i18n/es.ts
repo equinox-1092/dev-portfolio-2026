@@ -29,6 +29,7 @@ export const es: Dictionary = {
     cv: "Descargar CV (PDF)",
     work: "Ver mis proyectos",
     chaptersLabel: "Cómo trabajo",
+    steps: ["Diseño", "Código", "Entrega"],
     chapters: [
       "Lo dibujo en Figma.",
       "Lo construyo en React.",
@@ -37,16 +38,14 @@ export const es: Dictionary = {
   },
   about: {
     heading: "Sobre mí",
-    lead: "Construyo interfaces web rápidas, accesibles y fáciles de mantener.",
-    // Las palabras entre ** van en tinta plena.
-    body: "Soy Matías Díaz, estudiante de Ingeniería de Software enfocado en el **front-end**. Diseño componentes reutilizables con **React y Next.js**, los estilo con Tailwind y los prototipo en **Figma** antes de escribir código. En el back-end tengo bases en **C# y ASP.NET** y uso **MySQL y MongoDB** para modelar datos. Trabajo con Git y GitHub, con revisiones de código y metodologías ágiles. Me enfoco en resultados y tengo fortaleza en la **resolución de problemas**: soy adaptable, con una fuerte **ética de trabajo** y capacidad de sobresalir en entornos de **trabajo en equipo**. Busco seguir aprendiendo y crecer con experiencia práctica, iniciando un nuevo desafío con un equipo exitoso.",
+    statement: "Estudio Ingeniería de Software y me enfoco en el front-end. Prototipo en Figma, construyo componentes reutilizables con React y Next.js, y tengo bases de back-end en C# y ASP.NET. Busco un equipo donde aportar y seguir aprendiendo.",
     facts: [
       { label: "Rol", value: "Ingeniero de software front-end" },
       { label: "Modalidad", value: "Remoto" },
       { label: "Herramientas", value: "React · Next.js · TypeScript · Figma" },
     ],
     cta: "Escríbeme",
-    portraitAlt: "Matías Díaz bajo luz magenta, mirando su teléfono",
+    portraitAlt: "Matías Díaz con camisa a cuadros y lentes, frente a su laptop",
   },
   stack: {
     heading: "Stack",
@@ -60,7 +59,7 @@ export const es: Dictionary = {
     ],
   },
   work: {
-    heading: "Proyectos",
+    heading: "Proyectos para abrir y probar",
     note: "Dos proyectos en detalle: uno ya está en línea y otro lo puedes probar aquí mismo.",
     year: "Año",
     role: "Rol",
@@ -70,6 +69,7 @@ export const es: Dictionary = {
     appRepo: "Código de la app",
     siteRepo: "Código de la página",
     cycle: "Ciclo",
+    position: "{n} de {total}",
     projects: {
       dailywise: {
         tagline: "Te dice cuánto puedes gastar hoy.",
@@ -114,11 +114,8 @@ export const es: Dictionary = {
   certificates: {
     heading: "Certificados",
     intro: "Cursos completados en Coursera y en la UNI, de estructuras de datos a la nube.",
-    prev: "Certificado anterior",
-    next: "Certificado siguiente",
     open: "Ver certificado",
     close: "Cerrar",
-    position: "{n} de {total}",
     tags: {
       python: "Ingeniería de software",
       sql: "Análisis de datos",

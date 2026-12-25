@@ -3,7 +3,6 @@ document.querySelectorAll<HTMLElement>("[data-curriculum]").forEach((map) => {
   const buttons = Array.from(map.querySelectorAll<HTMLButtonElement>("[data-course]"));
   const result = map.querySelector<HTMLElement>("[data-result]")!;
   const byId = new Map(buttons.map((b) => [b.dataset.course!, b]));
-  const list = new Intl.ListFormat(document.documentElement.lang, { type: "conjunction" });
 
   // Every course reachable through `requires`, breadth-first so the nearest come first.
   function chain(id: string) {
@@ -39,6 +38,7 @@ document.querySelectorAll<HTMLElement>("[data-curriculum]").forEach((map) => {
       .map((id) => byId.get(id)!)
       .sort((a, b) => Number(a.dataset.cycle) - Number(b.dataset.cycle))
       .map((b) => b.textContent!.trim());
+    const list = new Intl.ListFormat(document.documentElement.lang, { type: "conjunction" });
     result.textContent = names.length
       ? result.dataset.template!.replace("{course}", course).replace("{list}", list.format(names))
       : result.dataset.none!.replace("{course}", course);
@@ -47,6 +47,7 @@ document.querySelectorAll<HTMLElement>("[data-curriculum]").forEach((map) => {
   buttons.forEach((b) =>
     b.addEventListener("click", () => select(b.getAttribute("aria-pressed") === "true" ? null : b)),
   );
+  document.addEventListener("languageswap", () => select(buttons.find((b) => b.getAttribute("aria-pressed") === "true") ?? null));
 });
 
 export {};

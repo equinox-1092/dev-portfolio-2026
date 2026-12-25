@@ -13,6 +13,14 @@ export interface Certificate {
   height: number;
 }
 
+/** The one word each poster shouts. Taken from the course titles, so it needs no translation. */
+export const certificateWords: Record<Certificate["id"], string> = {
+  python: "Python",
+  sql: "SQL",
+  wrangling: "Data",
+  cloud: "Cloud",
+};
+
 const realCertificates: Certificate[] = [
   {
     id: "python",

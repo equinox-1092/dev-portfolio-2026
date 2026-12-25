@@ -28,6 +28,7 @@ document.addEventListener("keydown", (e) => {
     toggle?.focus();
   }
 });
+document.addEventListener("languageswap", () => setOpen(!panel?.hidden));
 matchMedia("(min-width: 64rem)").addEventListener("change", () => setOpen(false));
 
 updateSolid();

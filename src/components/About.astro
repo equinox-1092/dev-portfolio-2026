@@ -8,8 +8,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-// Odd segments were wrapped in ** and are set in full ink.
-const parts = t.about.body.split("**");
+const words = t.about.statement.split(" ");
 ---
 
 <section id="about" class="px-gutter py-section">
@@ -30,10 +29,8 @@ const parts = t.about.body.split("**");
     </figure>
 
     <div class="lg:col-span-6 lg:col-start-7 lg:mt-8" data-reveal>
-      <p class="about-lead" data-settle>{t.about.lead}</p>
-
-      <p class="about-body mt-6" data-settle>
-        {parts.map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
+      <p class="statement" data-swap-whole style={`--n: ${words.length}`}>
+        {words.map((word, i) => <><span style={`--w: ${i}`}>{word}</span>{" "}</>)}
       </p>
 
       <dl class="facts mt-12" data-settle>
@@ -74,7 +71,7 @@ const parts = t.about.body.split("**");
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 52% 35%;
+    object-position: 50% 22%;
   }
   @media (max-width: 63.99rem) {
     .portrait-frame {
@@ -113,23 +110,35 @@ const parts = t.about.body.split("**");
     }
   }
 
-  /* Three voices: the lead says it, the body explains it, the facts let a scanner check it. */
-  .about-lead {
-    max-width: 24ch;
+  .statement {
+    max-width: 30ch;
     font-size: clamp(1.5rem, 1.05rem + 1.6vw, 2.25rem);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.25;
     letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-  .about-body {
-    max-width: 58ch;
-    color: var(--color-muted);
     text-wrap: pretty;
   }
-  .about-body strong {
-    color: var(--color-ink);
-    font-weight: 700;
+  /* The words light up one by one as the paragraph crosses the screen. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .statement {
+        view-timeline: --statement block;
+      }
+      .statement span {
+        --at: calc(22% + var(--w) / var(--n) * 38%);
+        /* Longhands on purpose: the minifier folds the shorthand and the timeline into one invalid value. */
+        animation-name: light;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --statement;
+        animation-range: cover var(--at) cover calc(var(--at) + 4%);
+      }
+      @keyframes light {
+        from {
+          color: color-mix(in srgb, var(--color-muted) 60%, var(--color-bg));
+        }
+      }
+    }
   }
 
   .facts {

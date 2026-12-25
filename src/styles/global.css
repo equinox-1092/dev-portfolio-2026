@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0e0a0d;
-  --color-surface: #1b1318;
-  --color-ink: #f3eef0;
-  --color-muted: #b9aab2;
-  --color-accent: #ff3d8b;
-  --color-accent-ink: #0e0a0d;
+  --color-bg: #0b1420;
+  --color-surface: #17304a;
+  --color-ink: #eef2f4;
+  --color-muted: #afbfcb;
+  --color-accent: #dda33f;
+  --color-accent-ink: #0b1420;
 
   --font-sans: "Chivo", system-ui, sans-serif;
 
@@ -16,7 +16,7 @@
   --text-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
-  --text-head: clamp(2.75rem, 1.2rem + 6vw, 6.5rem);
+  --text-head: clamp(2.25rem, 1.2rem + 6vw, 6.5rem);
   --text-poster: clamp(3.25rem, 10vw, 9.5rem);
 
   --spacing-gutter: clamp(1rem, 2.5vw, 2rem);
@@ -29,14 +29,8 @@
     color: var(--color-ink);
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: #4a3843 var(--color-bg);
+    scrollbar-color: #35536f var(--color-bg);
     caret-color: var(--color-accent);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
   }
 
   html:has(dialog[open]) {
@@ -122,6 +116,17 @@
       background: var(--color-accent);
       color: var(--color-accent-ink);
     }
+  }
+
+  /* Underlined text link with a full-size touch area. */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
   }
 
   .icon-btn {

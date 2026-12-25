@@ -27,6 +27,7 @@ export const en = {
     cv: "Download CV (PDF)",
     work: "See my work",
     chaptersLabel: "How I work",
+    steps: ["Design", "Code", "Delivery"],
     chapters: [
       "I sketch it in Figma.",
       "I build it in React.",
@@ -35,16 +36,14 @@ export const en = {
   },
   about: {
     heading: "About me",
-    lead: "I build web interfaces that are fast, accessible and easy to maintain.",
-    // Words between ** are set in full ink.
-    body: "I'm Matías Díaz, a Software Engineering student focused on **front-end**. I design reusable components with **React and Next.js**, style them with Tailwind and prototype them in **Figma** before writing code. On the back end I have a foundation in **C# and ASP.NET** and use **MySQL and MongoDB** for data modelling. I work with Git and GitHub, with code reviews and agile methods. I'm results-driven and strong at **problem solving**: adaptable, with a solid **work ethic** and the ability to excel in **team-based** environments. I want to keep learning and grow through hands-on experience, taking on a new challenge with a successful team.",
+    statement: "I study Software Engineering and focus on the front end. I prototype in Figma, build reusable components with React and Next.js, and have a back-end foundation in C# and ASP.NET. I'm looking for a team where I can contribute and keep learning.",
     facts: [
       { label: "Role", value: "Front-end software engineer" },
       { label: "Works", value: "Remotely" },
       { label: "Tools", value: "React · Next.js · TypeScript · Figma" },
     ],
     cta: "Write to me",
-    portraitAlt: "Matías Díaz under magenta light, looking at his phone",
+    portraitAlt: "Matías Díaz in a checked shirt and glasses, at a laptop",
   },
   stack: {
     heading: "Stack",
@@ -58,7 +57,7 @@ export const en = {
     ],
   },
   work: {
-    heading: "Work",
+    heading: "Work to open and try",
     note: "Two projects in depth: one is live, and the other you can try right here.",
     year: "Year",
     role: "Role",
@@ -68,6 +67,7 @@ export const en = {
     appRepo: "App code",
     siteRepo: "Site code",
     cycle: "Term",
+    position: "{n} of {total}",
     projects: {
       dailywise: {
         tagline: "Tells you how much you can spend today.",
@@ -112,11 +112,8 @@ export const en = {
   certificates: {
     heading: "Certificates",
     intro: "Courses completed on Coursera and at UNI, from data structures to the cloud.",
-    prev: "Previous certificate",
-    next: "Next certificate",
     open: "View certificate",
     close: "Close",
-    position: "{n} of {total}",
     tags: {
       python: "Software engineering",
       sql: "Data analysis",

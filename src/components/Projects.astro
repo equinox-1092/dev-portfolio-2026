@@ -15,7 +15,7 @@ const t = getDictionary(locale);
 <!-- The one inverted field on the page: the work sits on bone, like a printed sheet. -->
 <section id="work" class="work bg-ink px-gutter py-section text-bg">
   <div class="mb-12 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 sm:mb-16" data-settle>
-    <h2 class="display text-head">{t.work.heading}</h2>
+    <h2 class="display work-heading">{t.work.heading}</h2>
     <p class="max-w-[40ch] text-bg/75">{t.work.note}</p>
   </div>
 
@@ -53,12 +53,12 @@ const t = getDictionary(locale);
                   </a>
                 )}
                 {project.repo && (
-                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class={project.site ? "work-link" : "btn"}>
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class={project.site ? "text-link" : "btn"}>
                     {project.siteRepo ? t.work.appRepo : t.work.repo}
                   </a>
                 )}
                 {project.siteRepo && (
-                  <a href={project.siteRepo} target="_blank" rel="noopener noreferrer" class="work-link">
+                  <a href={project.siteRepo} target="_blank" rel="noopener noreferrer" class="text-link">
                     {t.work.siteRepo}
                   </a>
                 )}
@@ -84,19 +84,17 @@ const t = getDictionary(locale);
 </section>
 
 <style>
+  .work-heading {
+    font-size: clamp(2.5rem, 1.1rem + 5.6vw, 6.25rem);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .work :focus-visible {
+    outline-color: var(--color-bg);
+  }
   .project-name {
     font-size: var(--text-poster);
     overflow-wrap: anywhere;
-  }
-  /* Underlined text link with a full-size touch area. */
-  .work-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3rem;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
   }
   .work ::selection {
     background: var(--color-bg);

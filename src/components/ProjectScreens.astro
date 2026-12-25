@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { id, locale, copy } = Astro.props;
-const position = getDictionary(locale).certificates.position;
+const position = getDictionary(locale).work.position;
 const base = `/projects/${id}`;
 const screens = Object.entries(copy.screens);
 const total = screens.length + 1;

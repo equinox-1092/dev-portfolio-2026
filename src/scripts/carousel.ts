@@ -50,6 +50,12 @@ document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((root) => {
     goTo(keys[e.key]);
   });
 
+  document.addEventListener("languageswap", () => {
+    const current = index;
+    index = -1;
+    show(current);
+  });
+
   track.classList.add("is-on");
   show(0);
 });
