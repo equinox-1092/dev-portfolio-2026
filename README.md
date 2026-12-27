@@ -4,20 +4,22 @@
 
 # Matías Díaz, front-end portfolio
 
-A portfolio you scroll through like a film. The page opens on a painted wall, on a photo that wears a ninja drawn with typed characters. Scroll, and the photo turns into code, the code comes off the wall, and the footage underneath follows you. It is a static Astro site with plain TypeScript, no UI framework, in English and Spanish.
+A portfolio you scroll through like a film. It opens on a photo wearing a ninja drawn with typed characters. Scroll, and the photo turns into code, the wall comes off in pieces, and the footage underneath follows you.
+
+Static Astro site, plain TypeScript, no UI framework. In English and Spanish.
 
 **[Open the site](https://dev-portfolio-2026-six.vercel.app/)** · [Versión en español](https://dev-portfolio-2026-six.vercel.app/es/)
 
-## How the scroll works
+## How it opens
 
 <p align="center">
-  <img src="./assets/readme/scroll.webp" width="100%" alt="Three moments of the same scroll, left to right: the photo turning into code, the wall coming off in pieces over the footage, and the footage with the line I build it in React">
+  <img src="./assets/readme/scroll.webp" width="100%" alt="Six moments, left to right. Loading: characters settle into the name Matías Díaz, a diagonal line cuts it, and the two halves slide apart over the page. Scrolling: the photo turns into code, the wall comes off in pieces, and the footage shows the line I build it in React">
 </p>
 
-1. **The ninja is a map.** `public/hero/ninja.svg` says where the characters go and how dense they are. The wind moves the scarf, and the pointer pushes the characters aside.
-2. **The code is the page's own source.** Under the pointer you read `src/scripts/trail.ts`, the file that draws the cover.
-3. **Scrolling takes the cover off.** One WebGL shader draws the wall, the photo and the letters, so a frame costs the same however many letters are on screen.
-4. **The hero stays pinned.** From there, the scroll position picks which of 120 WebP frames is on screen, so the footage plays forwards and backwards with the wheel. Tall screens get their own upright take.
+1. **The name loads, then gets cut.** Each character settles into a letter as the first screen loads. A diagonal cut opens the page. A tap, the wheel or a key skips it.
+2. **The ninja is a map.** [`ninja.svg`](public/hero/ninja.svg) says where the characters go and how dense they are. The wind moves the scarf, and the pointer pushes the characters aside.
+3. **The code is real.** Under the pointer you read [`trail.ts`](src/scripts/trail.ts), the file that draws the cover with one WebGL shader.
+4. **The scroll plays the footage.** With the cover gone, the scroll position picks one of 120 WebP frames, forwards and backwards. Tall screens get their own upright take.
 
 ## What is inside
 
@@ -31,12 +33,17 @@ A portfolio you scroll through like a film. The page opens on a painted wall, on
 - **Certificates:** one full-screen poster per skill. Each slides over the last, and opens full size.
 - **Contact form:** sends through [Web3Forms](https://web3forms.com), with no server of its own.
 
-Details that hold it together:
+## The same site on a phone
 
-- **The loader waits for the real thing.** The name settles letter by letter as the first screen loads, then a cut opens the page. A tap, the wheel or a key skips it.
+<p align="center">
+  <img src="./assets/readme/phones.webp" width="80%" alt="The Spanish version on a phone: the cover with the ninja below the title, the exploded phone of the stack, and the SQL certificate poster">
+</p>
+
+## How it behaves
+
 - **Buttons report the real result.** A circle spins while the CV downloads, a site answers or a message is sent, then closes into a check or a cross.
 - **Language switches in place.** `/` and `/es` are separate pages, but changing language keeps your scroll position.
-- **Motion is optional.** Animations have a calmer version for `prefers-reduced-motion`, and hover effects only run on devices with a real pointer.
+- **Motion is optional.** With `prefers-reduced-motion` there is no loader, no footage and no moving cover, only the photo on the wall. The same still cover shows without JavaScript or WebGL.
 
 ## Run it locally
 
