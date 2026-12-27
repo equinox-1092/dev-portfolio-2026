@@ -21,15 +21,9 @@ export const es: Dictionary = {
     done: "Listo",
     failed: "No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.",
   },
-  intro: {
-    lines: ["Portafolio", "Matías"],
-    // Teléfonos: la palabra larga partida para que cada línea llene el ancho.
-    linesTall: ["Porta", "folio", "Matías"],
-    hint: "Desliza para entrar",
-  },
   hero: {
-    title: "Matías Díaz, ingeniero de software front-end",
-    lead: "Ingeniero de software front-end. Construyo interfaces web rápidas y accesibles con React y TypeScript.",
+    title: "Matías Díaz crea interfaces web rápidas y accesibles",
+    lead: "Ingeniero de software front-end. Trabajo con React, Next.js y TypeScript, del boceto en Figma a la entrega.",
     cv: "Descargar CV (PDF)",
     work: "Ver mis proyectos",
     chaptersLabel: "Cómo trabajo",

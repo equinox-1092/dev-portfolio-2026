@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Loader from "../components/Loader.astro";
 import { site } from "../data/site";
 import { getDictionary, localePath, locales, type Locale } from "../i18n";
 
@@ -31,12 +32,12 @@ const t = getDictionary(locale);
         <link rel="alternate" hreflang={l} href={new URL(localePath(l), Astro.site ?? Astro.url)} />
       ))
     }
-    <link rel="preload" as="image" href={`${site.hero.wide}001.webp`} media="(min-aspect-ratio: 1001/1000)" fetchpriority="high" />
-    <link rel="preload" as="image" href={`${site.hero.tall}001.webp`} media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+    <link rel="preload" as="image" href={site.hero.wall} fetchpriority="high" />
+    <link rel="preload" as="image" href={site.hero.figure.src} fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Chivo+Mono&family=Literata:opsz,wght@7..72,300&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
@@ -44,6 +45,7 @@ const t = getDictionary(locale);
     </script>
   </head>
   <body class="min-h-svh overflow-x-clip bg-bg text-ink antialiased">
+    <Loader />
     <slot />
     <script>
       import "../scripts/smooth";

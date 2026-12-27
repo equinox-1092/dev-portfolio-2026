@@ -1,22 +1,23 @@
 <p align="center">
-  <img src="./assets/readme/hero.webp" width="100%" alt="Opening screen of the portfolio: the words Portfolio and Matías in huge green letters on black, with a photo of Matías Díaz showing through them">
+  <img src="./assets/readme/hero.webp" width="100%" alt="Opening screen of the portfolio: Matías Díaz looking at a phone in front of a wall painted moss green, wearing a straw hat, a cape and a scarf in the wind, all drawn with typed characters">
 </p>
 
 # Matías Díaz, front-end portfolio
 
-A portfolio you scroll through like a film. The page opens on a title, the camera flies into one of its letters, and the footage behind it follows your scroll. It is a static Astro site with plain TypeScript, no UI framework, in English and Spanish.
+A portfolio you scroll through like a film. The page opens on a painted wall, on a photo that wears a ninja drawn with typed characters. Scroll, and the photo turns into code, the code comes off the wall, and the footage underneath follows you. It is a static Astro site with plain TypeScript, no UI framework, in English and Spanish.
 
 **[Open the site](https://dev-portfolio-2026-six.vercel.app/)** · [Versión en español](https://dev-portfolio-2026-six.vercel.app/es/)
 
 ## How the scroll works
 
 <p align="center">
-  <img src="./assets/readme/scroll.webp" width="100%" alt="Three moments of the same scroll, left to right: flying through a letter, arriving at the hero, and the hero with the line I build it in React">
+  <img src="./assets/readme/scroll.webp" width="100%" alt="Three moments of the same scroll, left to right: the photo turning into code, the wall coming off in pieces over the footage, and the footage with the line I build it in React">
 </p>
 
-1. **The title is a cut-out.** A 2D canvas draws a solid layer with the letters removed, and a poster of the first frame shows through them.
-2. **Scrolling flies the camera into a letter.** The poster dissolves into the footage on the way in.
-3. **The hero stays pinned.** From there, the scroll position picks which of 120 WebP frames is on screen, so the footage plays forwards and backwards with the wheel. Tall screens get their own upright take.
+1. **The ninja is a map.** `public/hero/ninja.svg` says where the characters go and how dense they are. The wind moves the scarf, and the pointer pushes the characters aside.
+2. **The code is the page's own source.** Under the pointer you read `src/scripts/trail.ts`, the file that draws the cover.
+3. **Scrolling takes the cover off.** One WebGL shader draws the wall, the photo and the letters, so a frame costs the same however many letters are on screen.
+4. **The hero stays pinned.** From there, the scroll position picks which of 120 WebP frames is on screen, so the footage plays forwards and backwards with the wheel. Tall screens get their own upright take.
 
 ## What is inside
 
@@ -32,6 +33,7 @@ A portfolio you scroll through like a film. The page opens on a title, the camer
 
 Details that hold it together:
 
+- **The loader waits for the real thing.** The name settles letter by letter as the first screen loads, then a cut opens the page. A tap, the wheel or a key skips it.
 - **Buttons report the real result.** A circle spins while the CV downloads, a site answers or a message is sent, then closes into a check or a cross.
 - **Language switches in place.** `/` and `/es` are separate pages, but changing language keeps your scroll position.
 - **Motion is optional.** Animations have a calmer version for `prefers-reduced-motion`, and hover effects only run on devices with a real pointer.
@@ -59,7 +61,7 @@ PUBLIC_WEB3FORMS_KEY=your-access-key
 
 ```text
 public/
-├── hero/           Hero frames, title posters and About portrait
+├── hero/           Hero frames, painted wall, cut-out figure, ninja map and About portrait
 ├── phone/          Phone frames for the stack and contact sections
 ├── certificate/    Certificate images
 ├── projects/       Project screenshots, one folder per project
@@ -76,7 +78,7 @@ src/
 
 Colours, type and easing are tokens at the top of `src/styles/global.css`. To add a project, describe it in `src/data/projects.ts` and write its copy in both files under `src/i18n/`.
 
-**Built with** [Astro 7](https://astro.build), [Tailwind CSS 4](https://tailwindcss.com), [TypeScript](https://www.typescriptlang.org), [Lenis](https://lenis.dev) for the smooth wheel scroll, and the [Chivo](https://fonts.google.com/specimen/Chivo) typeface.
+**Built with** [Astro 7](https://astro.build), [Tailwind CSS 4](https://tailwindcss.com), [TypeScript](https://www.typescriptlang.org), [Lenis](https://lenis.dev) for the smooth wheel scroll, and three typefaces: [Literata](https://fonts.google.com/specimen/Literata) for headings, [Chivo](https://fonts.google.com/specimen/Chivo) for text and [Chivo Mono](https://fonts.google.com/specimen/Chivo+Mono) for the code.
 
 ## Contact
 

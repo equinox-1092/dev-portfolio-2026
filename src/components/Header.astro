@@ -91,22 +91,7 @@ const links = [
   /* Over the hero the footage's scrim carries the bar; past it the bar takes the page ground. */
   .site-header {
     background-color: transparent;
-    transition:
-      background-color 200ms ease 300ms, /* clears only once the menu has rolled up */
-      transform 500ms var(--ease-out),
-      opacity 400ms var(--ease-out);
-  }
-  /* Hidden during the intro; slides down when the hero opens, or when a key press moves focus into it. */
-  .site-header[data-away]:not(:has(:focus-visible)) {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-    transition-duration: 200ms;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .site-header[data-away]:not(:has(:focus-visible)) {
-      transform: none;
-    }
+    transition: background-color 200ms ease 300ms; /* clears only once the menu has rolled up */
   }
   .site-header[data-solid] {
     transition-delay: 0s;
