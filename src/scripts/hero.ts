@@ -10,14 +10,12 @@ if (hero && canvas && ctx) {
   const word = hero.querySelector<HTMLElement>("[data-hero-word]");
   const chapters = Array.from(hero.querySelectorAll<HTMLElement>("[data-chapter]"));
   const steps = Array.from(hero.querySelectorAll<HTMLButtonElement>("[data-step]"));
-  const copy = hero.querySelector<HTMLElement>(".hero-copy");
   const total = Number(hero.dataset.frames);
   const TALL = matchMedia("(max-aspect-ratio: 1/1)");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let frames: (HTMLImageElement | undefined)[] = [];
 
-  // Reduced motion: no scrubbing, the last frame stays as a still.
-  let target = reduceMotion ? total - 1 : 0;
+  let target = 0;
   let current = target;
   let drawn = -1;
   let raf = 0;
@@ -63,10 +61,14 @@ if (hero && canvas && ctx) {
   function loadAll() {
     frames = new Array(total);
     drawn = -1;
-    (reduceMotion ? [total - 1] : order).forEach(load);
+    order.forEach(load);
   }
-  loadAll();
-  TALL.addEventListener("change", loadAll);
+  // Reduced motion never shows the footage. Otherwise it waits its turn: the cover comes first.
+  if (!reduceMotion) {
+    if (document.readyState === "complete") loadAll();
+    else addEventListener("load", loadAll, { once: true });
+    TALL.addEventListener("change", loadAll);
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -119,31 +121,17 @@ if (hero && canvas && ctx) {
     const rect = hero!.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     if (reduceMotion) return;
-    // The intro (scripts/intro.ts) owns the first stretch of scroll; the footage starts after it.
+    // The cover (scripts/trail.ts) owns the first stretch of scroll; the footage starts after it.
     const progress = Math.min(1, Math.max(0, (-rect.top - introPx()) / scrubPx()));
 
     // Signature move: the name settles a few percent as the scene plays.
     if (word) word.style.transform = `scale(${1 - progress * 0.07})`;
-    // The intro steps aside before the first chapter arrives, and returns at the top.
-    if (copy) {
-      const fade = Math.min(1, Math.max(0, 1 - (progress - 0.04) / 0.08));
-      if (fade === 1) {
-        // Fully shown: hand control back to CSS (which also hides it while the intro plays).
-        copy.style.removeProperty("opacity");
-        copy.style.removeProperty("transform");
-        copy.style.removeProperty("visibility");
-      } else {
-        copy.style.opacity = String(fade);
-        copy.style.transform = `translateY(${(fade - 1) * 24}px)`;
-        copy.style.visibility = fade > 0 ? "visible" : "hidden";
-      }
-    }
     setChapters(progress);
 
     target = progress * (total - 1);
     if (progress === 0) {
-      // Back inside the intro: jump straight to the first frame instead of easing back through
-      // hundreds of frames while the intro is also animating (that double work made it stutter).
+      // Back under the cover: jump straight to the first frame instead of easing back through
+      // hundreds of frames while the cover is also animating (that double work made it stutter).
       cancelAnimationFrame(raf);
       raf = 0;
       current = 0;

@@ -76,7 +76,7 @@ if (link) {
       document.querySelector(description)!.setAttribute("content", after.querySelector(description)!.getAttribute("content")!);
       history.replaceState(history.state, "", path + location.search + location.hash);
       document.dispatchEvent(new Event("languageswap"));
-      dispatchEvent(new Event("resize")); // canvases and the intro title measure themselves again
+      dispatchEvent(new Event("resize")); // the canvases measure themselves again
 
       const now = block.getBoundingClientRect();
       const shift = now.top + point * now.height - y;

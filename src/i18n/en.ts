@@ -19,15 +19,9 @@ export const en = {
     done: "Done",
     failed: "It could not be loaded. Check your connection and try again.",
   },
-  intro: {
-    lines: ["Portfolio", "Matías"],
-    // Phones: the long word split so every line fills the width.
-    linesTall: ["Port", "folio", "Matías"],
-    hint: "Scroll to enter",
-  },
   hero: {
-    title: "Matías Díaz, front-end software engineer",
-    lead: "Front-end software engineer. I build fast, accessible web interfaces with React and TypeScript.",
+    title: "Matías Díaz builds fast, accessible web interfaces",
+    lead: "Front-end software engineer. I work with React, Next.js and TypeScript, from the sketch in Figma to delivery.",
     cv: "Download CV (PDF)",
     work: "See my work",
     chaptersLabel: "How I work",

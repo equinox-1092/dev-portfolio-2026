@@ -9,12 +9,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDictionary(locale);
-const { wide, tall, frameCount } = site.hero;
+const { wide, tall, frameCount, wall, figure, ninja } = site.hero;
 ---
 
 <!--
-  Tall section with a pinned screen. The first 1.4 screens of scroll fly into the intro title
-  (scripts/intro.ts); the rest scrubs the footage (scripts/hero.ts).
+  Tall section with a pinned screen. The cover comes first: over one screen of scroll it turns into code and
+  comes off (scripts/trail.ts). The rest of the scroll scrubs the footage under it (scripts/hero.ts).
 -->
 <section
   id="top"
@@ -23,31 +23,16 @@ const { wide, tall, frameCount } = site.hero;
   data-wide={wide}
   data-tall={tall}
   data-frames={frameCount}
-  data-intro-screens="1.4"
+  data-intro-screens="1"
 >
   <div class="hero-screen sticky top-0 overflow-hidden">
-    <picture>
-      <source media="(max-aspect-ratio: 1/1)" srcset={`${tall}001.webp`} />
-      <img src={`${wide}001.webp`} alt="" fetchpriority="high" class="hero-still absolute inset-0 h-full w-full object-cover" />
-    </picture>
     <canvas class="absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
     <div class="scrim absolute inset-0" aria-hidden="true"></div>
 
     <div class="hero-ui relative flex h-svh flex-col px-gutter pt-28 sm:pt-32">
-      <!-- Intro and chapters share one place: the intro steps aside, then each chapter takes its turn. -->
-      <div class="hero-stack">
-        <div class="hero-copy">
-          <p class="max-w-[30ch] text-lead font-bold leading-snug text-ink">{t.hero.lead}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href={site.cv} download class="btn" data-loads><span class="btn-label">{t.hero.cv}</span><LoadIcon /></a>
-            <a href="#work" class="btn btn-ghost">{t.hero.work}</a>
-          </div>
-        </div>
-
-        <ol class="chapters" aria-label={t.hero.chaptersLabel}>
-          {t.hero.chapters.map((line) => <li class="chapter" data-chapter>{line}</li>)}
-        </ol>
-      </div>
+      <ol class="chapters" aria-label={t.hero.chaptersLabel}>
+        {t.hero.chapters.map((line) => <li class="chapter" data-chapter>{line}</li>)}
+      </ol>
 
       <!-- Jump between the three steps; each bar fills while its step plays. -->
       <nav class="steps" aria-label={t.hero.chaptersLabel} data-steps>
@@ -64,36 +49,30 @@ const { wide, tall, frameCount } = site.hero;
       <p class="hero-word display" data-hero-word aria-hidden="true"><span>Matías</span></p>
     </div>
 
-    <!-- The first frame as a poster in the page's colours, so the letters read whole over the dark
-         ground; it dissolves into the footage as the camera flies in. Same framing as the footage. -->
-    <picture class="intro-light absolute inset-0" data-intro-light aria-hidden="true">
-      <source media="(max-aspect-ratio: 1/1)" srcset="/hero/title-t.webp" />
-      <img src="/hero/title-w.webp" alt="" class="h-full w-full object-cover" />
-    </picture>
+    <div class="cover absolute inset-0" data-cover data-wall={wall} data-ninja={ninja} style={`--wall: url(${wall})`}>
+      <img src={figure.src} width={figure.width} height={figure.height} alt="" class="cover-figure" fetchpriority="high" data-figure />
+      <canvas class="cover-canvas absolute inset-0 h-full w-full" aria-hidden="true" data-trail></canvas>
 
-    <!-- The title as a window onto the footage. Purely visual: the h1 below carries the name. -->
-    <div class="intro absolute inset-0" data-intro aria-hidden="true">
-      <!-- Wide screens use `lines`, tall (phone) screens `linesTall`; the script picks one. -->
-      <canvas
-        class="h-full w-full"
-        data-intro-canvas
-        data-wide={JSON.stringify(t.intro.lines)}
-        data-tall={JSON.stringify(t.intro.linesTall)}
-      ></canvas>
-    </div>
+      <div class="cover-ui px-gutter" data-cover-ui>
+        <div class="cover-copy">
+          <h1 class="cover-title display" data-swap-whole data-calm>
+            {t.hero.title.split(" ").map((word, i) => <><span class="word"><span style={`--w: ${i}`}>{word}</span></span>{" "}</>)}
+          </h1>
+          <p class="cover-lead" data-calm>{t.hero.lead}</p>
+          <div class="cover-actions">
+            <a href={site.cv} download class="btn" data-loads><span class="btn-label">{t.hero.cv}</span><LoadIcon /></a>
+            <a href="#work" class="btn btn-ghost">{t.hero.work}</a>
+          </div>
+        </div>
 
-    <!-- The page title, legible from the first frame; it fades (not hides) so assistive tech keeps it. -->
-    <div class="intro-foot" data-intro-foot>
-      {/* Word joiners: a narrow screen must not split "front-end" at its hyphen. */}
-      <h1 class="intro-title">{t.hero.title.replace("front-end", "front\u2060-\u2060end")}</h1>
-      <p class="intro-hint" aria-hidden="true">{t.intro.hint}</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    height: 440lvh;
+    height: 400lvh;
   }
   .hero-screen {
     height: 100lvh;
@@ -104,73 +83,140 @@ const { wide, tall, frameCount } = site.hero;
     background: linear-gradient(to top, rgb(12 12 10 / 0.9), rgb(12 12 10 / 0) 50%, rgb(12 12 10 / 0.45)); /* taste-skill-ignore */
   }
 
-  /* Intro: only exists with JS and motion; without either, the hero shows as is. */
-  .intro,
-  .intro-light {
-    display: none;
+  .cover {
+    background: var(--color-moss) var(--wall) 50% / cover;
   }
-  :global(.js) :is(.intro, .intro-light) {
-    display: block;
+  /* Once the shader draws, it paints the wall itself and has to be able to let the footage through. */
+  .cover[data-live] {
+    background: none;
   }
-  .intro-light {
-    background: var(--color-accent); /* the letters are solid until the poster loads */
-  }
-  /* Its own layer: the last stretch of the zoom is a compositor scale (see scripts/intro.ts). */
-  .intro canvas {
-    will-change: transform;
-  }
-  .intro-foot {
+  /* Laid out here, drawn by the shader (scripts/trail.ts); shown as is without motion, JS or WebGL. */
+  .cover-figure {
     position: absolute;
-    inset-inline: 0;
-    bottom: calc(100lvh - 100svh + max(2rem, env(safe-area-inset-bottom)));
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    padding-inline: var(--spacing-gutter);
-    text-align: center;
+    right: 3vw;
+    bottom: 0;
+    width: auto;
+    height: min(94lvh, 72vw);
+    max-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 18%); /* taste-skill-ignore */
   }
-  .intro-title {
-    max-width: 28ch;
-    font-size: var(--text-lead);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-    animation: hint-in 700ms 150ms var(--ease-out) both;
-  }
-  /* Without the intro (no JS, or reduced motion) the title stays for assistive tech only. */
-  :global(html:not(.js)) .intro-foot {
-    position: absolute;
-    width: 1px;
-    height: 1px; /* screen-reader-only clip, not a rule. taste-skill-ignore */
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .intro-hint {
-    font-weight: 700;
-    font-size: var(--text-small);
-    color: var(--color-muted);
-    animation: hint-in 600ms 400ms var(--ease-out) both;
-  }
-  @keyframes hint-in {
-    from {
-      opacity: 0;
-      translate: 0 8px;
-    }
-  }
-
-  /* Inside the letters the footage shows at full strength; the scrim comes in with the hero type. */
-  .scrim {
-    transition: opacity 600ms var(--ease-out);
-  }
-  :global(.js) .hero:not([data-revealed]) .scrim {
+  :global(.js) .cover:not([data-still]) .cover-figure {
     opacity: 0;
   }
 
-  /* The hero's own type arrives as the intro opens, and leaves if the visitor scrolls back into it. */
-  .hero-copy,
+  .cover-ui {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    padding-top: clamp(6rem, 15svh, 9.5rem);
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+  .cover-ui a {
+    pointer-events: auto;
+  }
+  .cover-copy,
+  .cover-actions {
+    width: fit-content;
+  }
+  .cover-title {
+    max-width: 12.5ch;
+    font-size: min(clamp(2.75rem, 1rem + 5vw, 6.25rem), 10.5svh);
+    line-height: 0.98;
+  }
+  /* Each word rises from behind its own line. The room below keeps the tails of p and y. */
+  .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+  }
+  .word > span {
+    display: inline-block;
+    animation: rise 1000ms calc(120ms + var(--w) * 55ms) var(--ease-out) both;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(112%);
+    }
+  }
+  .cover-lead {
+    max-width: 38ch;
+    margin-top: 1.5rem;
+    font-size: var(--text-body);
+    text-wrap: pretty;
+  }
+  .cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  /* The arrival waits for the loader to open (components/Loader.astro). */
+  :global(.loading) :is(.word > span, .cover-lead, .cover-actions) {
+    animation-play-state: paused !important;
+  }
+  .cover-lead,
+  .cover-actions {
+    animation: settle-in 700ms 520ms var(--ease-out) both;
+  }
+  .cover-actions {
+    animation-delay: 600ms;
+  }
+  @keyframes settle-in {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  /* Phones and upright tablets: words above, figure below. The menu and the button lead to the rest. */
+  @media (max-width: 47.99rem), (max-aspect-ratio: 1/1) {
+    .cover-figure {
+      right: -4.5rem;
+      height: min(49lvh, 125vw);
+    }
+    .cover-ui {
+      padding-top: 5.5rem;
+    }
+    .cover-title {
+      max-width: 13ch;
+      font-size: min(clamp(2.625rem, 11.6vw, 5.5rem), 7.4svh);
+    }
+    .cover-lead {
+      margin-top: 1.25rem;
+    }
+    .cover-actions {
+      margin-top: 1.25rem;
+    }
+    /* One under the other on a phone, so the hat has room beside them. */
+    @media (max-width: 30rem) {
+      .cover-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  }
+
+  /* A phone on its side: only what fits, on two lines instead of four. */
+  @media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+    .cover-ui {
+      padding-top: 4.5rem;
+    }
+    .cover-title {
+      max-width: 19ch;
+      font-size: 2.125rem;
+    }
+    .cover-lead {
+      margin-top: 0.75rem;
+    }
+    .cover-actions {
+      margin-top: 1rem;
+    }
+  }
+
+  /* The footage's own type arrives as the cover comes off, and leaves if the visitor scrolls back. */
   .hero-word {
     transition:
       opacity 600ms var(--ease-out),
@@ -184,27 +230,26 @@ const { wide, tall, frameCount } = site.hero;
     visibility: hidden;
     transition: visibility 0s 300ms;
   }
-  :global(.js) .hero:not([data-revealed]) :is(.hero-copy, .hero-word) {
+  :global(.js) .hero:not([data-revealed]) .hero-word {
     opacity: 0;
     translate: 0 32px;
     transition-duration: 300ms;
     transition-delay: 0ms;
   }
 
-  .hero-stack,
   .chapters {
     display: grid;
   }
-  .hero-stack > *,
   .chapter {
     grid-area: 1 / 1;
   }
   .chapter {
-    max-width: 13ch;
-    font-size: clamp(2rem, 1.2rem + 3.6vw, 4.5rem);
-    font-weight: 900;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    max-width: 11ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   :global(.js) .chapter {
@@ -273,8 +318,8 @@ const { wide, tall, frameCount } = site.hero;
     display: none;
   }
 
-  /* The name spans the frame exactly, gutter to gutter: sized from the container, not the viewport,
-     so a desktop scrollbar can never push it off screen. "MATÍAS" in Chivo Black is ~3.85em wide. */
+  /* The name takes three quarters of the frame, so the hands stay in view. Sized from the container, not
+     the viewport, so a desktop scrollbar never moves it. */
   .hero-ui {
     container-type: inline-size;
   }
@@ -290,35 +335,33 @@ const { wide, tall, frameCount } = site.hero;
     pointer-events: none;
   }
 
-  /* Reduced motion: no intro flight, no scrubbing, no scroll story. The hero is one still screen. */
+  /* Without motion or JS there is no scroll story: the hero is the cover, still. */
   @media (prefers-reduced-motion: reduce) {
     .hero,
     .hero-screen {
       height: 100svh;
     }
-    .intro,
-    .intro-light,
-    .steps,
-    .chapters {
-      display: none !important;
+    .hero-ui {
+      display: none;
     }
-    .intro-foot {
-      position: absolute;
-      width: 1px;
-      height: 1px; /* screen-reader-only clip, not a rule. taste-skill-ignore */
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    .cover .cover-figure {
+      opacity: 1 !important;
     }
-    .hero-copy,
-    .hero-word {
-      translate: none !important;
-      transition: opacity 300ms ease;
+    .word > span,
+    .cover-lead,
+    .cover-actions {
+      animation: none;
     }
+  }
+  :global(html:not(.js)) :is(.hero, .hero-screen) {
+    height: 100svh;
+  }
+  :global(html:not(.js)) .hero-ui {
+    display: none;
   }
 </style>
 
 <script>
-  import "../scripts/intro";
+  import "../scripts/trail";
   import "../scripts/hero";
 </script>

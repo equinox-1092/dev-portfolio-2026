@@ -10,6 +10,7 @@
   --color-moss: #48521c;
 
   --font-sans: "Chivo", system-ui, sans-serif;
+  --font-display: "Literata", Georgia, serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -89,10 +90,10 @@
 
 @layer components {
   .display {
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.04em;
-    line-height: 0.88;
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
     overflow-wrap: anywhere;
   }
 

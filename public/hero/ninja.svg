@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="750" viewBox="-900 -60 2100 1500">
+  <!-- A map, not a picture: red is how dense the marks are, green is where the scarf shows as cloth.
+       Same units as figure.webp (1080 x 1440), with room around it. Read by src/scripts/trail.ts. -->
+  <defs>
+    <linearGradient id="cone" x1="0" x2="1"><stop offset="0" stop-color="#f00" stop-opacity=".4"/><stop offset=".36" stop-color="#f00" stop-opacity=".95"/><stop offset="1" stop-color="#f00" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="tail" x1="1" x2="0"><stop offset="0" stop-color="#f00" stop-opacity=".62"/><stop offset=".6" stop-color="#f00" stop-opacity=".5"/><stop offset="1" stop-color="#f00" stop-opacity=".36"/></linearGradient>
+    <linearGradient id="cloth" x1="1" x2="0"><stop offset=".05" stop-color="#0f0" stop-opacity="0"/><stop offset=".5" stop-color="#0f0"/><stop offset=".9" stop-color="#0f0" stop-opacity=".9"/><stop offset="1" stop-color="#0f0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f00" stop-opacity=".42"/><stop offset="1" stop-color="#f00" stop-opacity=".2"/></linearGradient>
+  </defs>
+  <g style="mix-blend-mode:screen" fill="none" stroke="#f00" stroke-linejoin="round">
+    <!-- cape, outside the photo on both sides -->
+    <path fill="url(#cape)" stroke="none" d="M290 700C150 760 40 860-20 1000-90 1160-150 1310-190 1440H120L130 1000Z"/>
+    <path stroke-opacity=".5" stroke-width="24" d="M280 705C140 765 30 865-30 1005-100 1165-155 1310-195 1440M60 930C10 1080-20 1260-40 1440"/>
+    <path stroke-opacity=".34" stroke-width="22" d="M850 800C930 880 985 1000 1015 1130 1040 1240 1060 1350 1080 1440M945 1010C975 1150 985 1300 990 1440"/>
+    <!-- folds over the jacket -->
+    <path stroke-opacity=".3" stroke-width="20" d="M180 800C200 960 190 1200 230 1440M300 900C330 1000 320 1240 350 1440M800 930C790 1100 830 1280 850 1440M650 1230C660 1300 650 1380 660 1440"/>
+    <path stroke-opacity=".36" stroke-width="26" d="M40 1330C300 1375 620 1370 900 1320"/>
+  </g>
+  <g style="mix-blend-mode:screen">
+    <!-- scarf: round the neck, and two tails in the wind -->
+    <path fill="#f00" fill-opacity=".6" d="M275 640C310 615 350 625 380 660 420 710 460 750 500 775L480 835C400 830 320 780 262 715Z"/>
+    <path fill="url(#tail)" d="M300 660C190 670 90 720-40 725-170 730-260 690-400 740-450 758-480 790-510 830L-430 822-470 880C-380 850-300 800-180 812-40 826 120 830 300 760Z"/>
+    <path fill="url(#tail)" d="M290 720C170 790 60 850-80 890-240 935-380 960-520 1050-640 1128-720 1200-850 1240L-740 1262-800 1330C-660 1300-560 1220-440 1150-300 1070-160 1040-20 985 110 935 220 860 320 780Z"/>
+    <path fill="url(#cloth)" d="M-60 740C-170 742-260 712-390 758-440 776-470 800-500 832L-425 822-455 868C-370 838-290 792-180 798Z"/>
+    <path fill="url(#cloth)" d="M-280 985C-370 1010-450 1040-530 1090-640 1160-720 1210-820 1244L-730 1262-780 1318C-650 1286-550 1206-430 1136-380 1106-330 1082-270 1062Z"/>
+  </g>
+  <!-- straw hat -->
+  <g transform="rotate(4 612 330)" style="mix-blend-mode:screen">
+    <path fill="url(#cone)" d="M612 38C624 38 634 46 646 54L1128 322C1000 356 800 372 612 372S224 356 96 322L578 54C590 46 600 38 612 38Z"/>
+    <path fill="none" stroke="#f00" stroke-opacity=".9" stroke-width="22" d="M100 322C240 356 430 372 612 372S984 356 1124 322"/>
+  </g>
+  <g transform="rotate(4 612 330)" stroke="#000" stroke-opacity=".4" stroke-width="15">
+    <path d="M588 70 262 330M600 70 420 350M612 70V356M624 70 804 350M636 70 962 330"/>
+  </g>
+</svg>

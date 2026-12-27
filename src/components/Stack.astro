@@ -64,7 +64,7 @@ const FRAMES = 72;
   }
   .stack-note {
     max-width: 34ch;
-    margin-top: 0.75rem;
+    margin-top: 1rem;
     color: var(--color-muted);
   }
   .layers {
@@ -81,8 +81,7 @@ const FRAMES = 72;
   }
   .layer-name {
     font-size: 1.375rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    line-height: 1.1;
     white-space: nowrap;
     transition: color 300ms ease;
   }
@@ -116,23 +115,26 @@ const FRAMES = 72;
   @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
     .stack-copy {
       width: 50%;
-      padding-top: 6.5rem;
+      padding-top: min(6.5rem, 12svh);
       padding-bottom: calc(100lvh - 93svh);
     }
+    .stack-copy h2 {
+      font-size: min(var(--text-head), 11svh);
+    }
     .layers {
-      gap: 2svh;
+      gap: 1.6svh;
     }
     .layer {
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.125rem;
     }
     .layer-name {
-      font-size: min(4.6vw, 7svh);
-      line-height: 0.9;
-      letter-spacing: -0.04em;
+      font-size: min(4.6vw, 5.4svh);
+      line-height: 1.1;
     }
     .layer-tools {
       font-size: var(--text-body);
+      line-height: 1.3;
       text-align: left;
     }
   }

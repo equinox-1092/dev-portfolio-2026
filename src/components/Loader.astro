@@ -1,0 +1,188 @@
+---
+import { site } from "../data/site";
+
+// The name arrives as the marks the ninja is drawn with; each one settles into its letter as the cover loads.
+// Then a cut crosses the screen and the two halves slide apart. Shown on opening or reloading the page, not when
+// coming back, with a link to a section, or with reduced motion. A tap, the wheel or a key skips it.
+---
+
+<div class="loader" data-loader aria-hidden="true">
+  {
+    ["upper", "lower"].map((half) => (
+      <div class:list={["loader-half", half]}>
+        <p class="loader-name display">
+          {site.name.split(" ").map((word) => (
+            <span class="loader-word">{[...word].map((letter) => <i data-mark="."><b>{letter}</b></i>)}</span>
+          ))}
+        </p>
+      </div>
+    ))
+  }
+  <div class="loader-cut"></div>
+</div>
+
+{/* Inline and on its own: if another script fails, the loader still opens. */}
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const loader = document.querySelector("[data-loader]");
+    const type = performance.getEntriesByType("navigation")[0]?.type;
+    const inside = type === "back_forward" || location.hash || document.referrer.startsWith(location.origin + "/");
+    if ((type !== "reload" && inside) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.classList.add("loading");
+
+    const halves = [...loader.querySelectorAll(".loader-half")];
+    const letters = halves.map((half) => [...half.querySelectorAll("i")]);
+    const count = letters[0].length;
+    const marks = ".:-=+*%#@";
+    const began = performance.now();
+    let loaded = 0; // of the three things the first screen needs
+    let settled = 0;
+
+    const timer = setInterval(() => {
+      // Never ahead of what has loaded, nor faster than the eye can follow.
+      const allowed = Math.min(loaded / 3, (performance.now() - began - 250) / 900);
+      if (settled < allowed * count) settled += settled + 2 < allowed * count ? 2 : 1; // catches up when late
+      letters[0].forEach((_, i) => {
+        const mark = marks[Math.floor(Math.random() * marks.length)];
+        for (const half of letters) {
+          half[i].toggleAttribute("data-set", i < settled);
+          half[i].dataset.mark = mark;
+        }
+      });
+      if (settled === count) {
+        clearInterval(timer);
+        setTimeout(open, 320);
+      }
+    }, 60);
+
+    const skips = ["pointerdown", "wheel", "keydown", "touchmove"];
+    let opened = false;
+    function open() {
+      if (opened) return;
+      opened = true;
+      clearInterval(timer);
+      skips.forEach((name) => removeEventListener(name, open));
+      const done = () => root.classList.remove("loading", "opening");
+      if (!loader.animate) return done();
+      const angle = Math.atan2(-0.24 * innerHeight, innerWidth);
+      const cut = loader.querySelector(".loader-cut");
+      cut.style.width = `${Math.hypot(innerWidth, 0.24 * innerHeight)}px`;
+      cut.animate(
+        [
+          { transform: `rotate(${angle}rad) scaleX(0)`, opacity: 1, easing: "cubic-bezier(0.77, 0, 0.175, 1)" },
+          { transform: `rotate(${angle}rad) scaleX(1)`, opacity: 1, offset: 0.6 },
+          { transform: `rotate(${angle}rad) scaleX(1)`, opacity: 0 },
+        ],
+        { duration: 440, fill: "forwards" },
+      );
+      // The halves slip along the cut first, then come apart.
+      const slip = 0.012 * innerWidth;
+      const parts = halves.map((half, i) => {
+        const side = i ? 1 : -1;
+        return half.animate(
+          [
+            { transform: "none", easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+            { transform: `translate(${side * slip}px, ${-side * slip * Math.tan(-angle)}px)`, offset: 0.24, easing: "cubic-bezier(0.77, 0, 0.175, 1)" },
+            { transform: `translate(${side * slip * 3}px, ${side * 66}%)` },
+          ],
+          { duration: 920, delay: 240, fill: "both" },
+        );
+      });
+      setTimeout(() => root.classList.add("opening"), 240);
+      setTimeout(() => root.classList.remove("loading"), 560); // the cover starts to arrive behind the gap
+      parts[0].onfinish = done;
+      setTimeout(done, 1700); // in case the browser never says it finished
+    }
+    skips.forEach((name) => addEventListener(name, open, { passive: true }));
+
+    addEventListener("DOMContentLoaded", () => {
+      const figure = document.querySelector("[data-figure]");
+      const ready = [
+        document.fonts.load('300 64px "Literata"'),
+        figure?.decode(),
+        new Promise((resolve) => addEventListener("coverready", resolve, { once: true })),
+      ];
+      ready.forEach((step) => Promise.resolve(step).catch(() => {}).then(() => loaded++));
+      // A slow connection does not hold the page: two seconds after the visit began, the name just finishes.
+      setTimeout(() => (loaded = 3), Math.max(0, 2000 - performance.now()));
+    });
+  })();
+</script>
+
+<style>
+  .loader {
+    display: none;
+  }
+  :global(.loading) .loader,
+  :global(.opening) .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow: clip;
+    background: var(--color-bg);
+  }
+  :global(.opening) .loader {
+    background: none;
+    pointer-events: none;
+  }
+  /* The same screen twice, each keeping its side of the cut. A little larger, so slipping shows no edge. */
+  .loader-half {
+    position: absolute;
+    inset: -5%;
+    display: grid;
+    place-items: center;
+    background: var(--color-bg);
+    will-change: transform;
+  }
+  .upper {
+    clip-path: polygon(0 0, 100% 0, 100% 38%, 0 62%);
+  }
+  .lower {
+    clip-path: polygon(0 62%, 100% 38%, 100% 100%, 0 100%);
+  }
+  .loader-cut {
+    position: absolute;
+    top: 62%;
+    left: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+  .loader-name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.24em;
+    font-size: clamp(3.25rem, 11vw, 10rem);
+    line-height: 1.05;
+  }
+  .loader-word {
+    display: flex;
+  }
+  .loader-name i {
+    position: relative;
+    font-style: normal;
+  }
+  .loader-name b {
+    font-weight: inherit;
+    opacity: 0;
+  }
+  .loader-name i::before {
+    content: attr(data-mark);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 400 0.42em / 1 "Chivo Mono", monospace;
+    color: var(--color-accent);
+  }
+  .loader-name i[data-set] b {
+    opacity: 1;
+  }
+  .loader-name i[data-set]::before {
+    content: none;
+  }
+</style>

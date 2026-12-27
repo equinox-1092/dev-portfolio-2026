@@ -5,7 +5,7 @@ const hero = document.querySelector<HTMLElement>("[data-hero]");
 
 const isOpen = () => panel?.hasAttribute("data-open") ?? false;
 
-// Transparent over the hero footage, solid once the page moves past it or the menu opens.
+// Transparent over the hero, solid once the page moves past it or the menu opens.
 function updateSolid() {
   if (!header) return;
   const pastHero = !hero || window.scrollY > hero.offsetHeight - header.offsetHeight;
@@ -33,14 +33,6 @@ matchMedia("(min-width: 64rem)").addEventListener("change", () => setOpen(false)
 
 updateSolid();
 window.addEventListener("scroll", updateSolid, { passive: true });
-
-// The bar stays out of the way until the intro has opened onto the hero (scripts/intro.ts sets
-// data-revealed). Keyboard focus still brings it back (see :focus-visible in Header.astro).
-if (header && hero) {
-  const syncAway = () => header.toggleAttribute("data-away", !hero.hasAttribute("data-revealed"));
-  syncAway();
-  new MutationObserver(syncAway).observe(hero, { attributes: true, attributeFilter: ["data-revealed"] });
-}
 
 // Mark the link of the section in view.
 const navLinks = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
